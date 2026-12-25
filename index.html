@@ -347,7 +347,39 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     border: 0;
     transform: translate(-50%, -50%) scale(var(--cozie-scale, 0));
   }
-  .cozie-viewport iframe:not([src]) { visibility: hidden; }
+  .cozie-viewport:not(.is-ready) iframe { visibility: hidden; }
+  .cozie-loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(70%, 168px);
+    height: 5px;
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    color: var(--accent);
+    background: var(--accent-soft);
+    transform: translate(-50%, -50%);
+  }
+  .cozie-loader::-webkit-progress-bar { background: var(--accent-soft); }
+  .cozie-loader::-webkit-progress-value {
+    border-radius: inherit;
+    background: var(--accent);
+  }
+  .cozie-loader::-moz-progress-bar {
+    border-radius: inherit;
+    background: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cozie-loader::-webkit-progress-value { transition: width 140ms ease-out; }
+    .cozie-loader::-moz-progress-bar { transition: width 140ms ease-out; }
+    .cozie-viewport.is-ready iframe { animation: cozie-reveal 140ms ease-out; }
+  }
+  @keyframes cozie-reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
   .cozie-status { background: var(--surface); color: var(--muted); margin: 0; font-size: 13px; }
   .pairing-controls { min-width: 0; width: 100%; max-width: 228px; padding: 24px 8px 12px 0; background: var(--surface); color: var(--ink); }
   .pairing-mode {
@@ -704,9 +736,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <article class="device-embed restore-card pairing-example">
     <div class="device-phone-stage">
       <div class="cozie-viewport">
+        <progress class="cozie-loader" max="100" value="0" aria-label="设备演示加载进度"></progress>
         <iframe data-src="./Cozie设备Demo.html?cozie=report-demo#device" width="620" height="936" title="Cozie AI 设备交互演示"></iframe>
       </div>
-      <p class="cozie-status" role="status">正在加载设备演示…</p>
+      <p class="cozie-status" role="status" hidden></p>
     </div>
     <aside class="pairing-controls" aria-label="演示控制">
       <div class="pairing-mode" role="group" aria-label="演示画面">
@@ -966,6 +999,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     const frame = card.querySelector('iframe');
     const viewport = frame.parentElement;
+    const loader = viewport.querySelector('.cozie-loader');
     const status = card.querySelector('.cozie-status');
     const actions = Array.from(card.querySelectorAll('[data-cozie-action]'));
     const triggerButtons = actions.filter(button => button.dataset.cozieAction !== 'device');
@@ -998,9 +1032,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       url.searchParams.set('instance', String(++instance));
       for (const button of triggerButtons) button.disabled = true;
       showAction('device');
-      showStatus('正在加载设备演示…');
+      viewport.classList.remove('is-ready');
+      loader.value = 0;
+      loader.hidden = false;
+      showStatus('');
       clearTimeout(timeout);
-      timeout = setTimeout(() => showStatus('演示加载超时，可点「重置演示」重试。'), 18000);
+      timeout = setTimeout(() => {
+        loader.hidden = true;
+        showStatus('演示加载超时，可点「重置演示」重试。');
+      }, 18000);
       frame.src = url.href;
     }
 
@@ -1013,8 +1053,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (event.source !== frame.contentWindow || event.origin !== origin) return;
       const message = event.data;
       if (message?.instance !== String(instance)) return;
-      if (message.type === 'cozie-report-ready') {
+      if (message.type === 'cozie-report-progress' && Number.isFinite(message.value)) {
+        loader.value = Math.max(loader.value, Math.min(message.value, 99));
+      } else if (message.type === 'cozie-report-ready') {
         clearTimeout(timeout);
+        loader.value = 100;
+        loader.hidden = true;
+        viewport.classList.add('is-ready');
         for (const button of triggerButtons) button.disabled = false;
         showStatus('');
       } else if (message.type === 'cozie-report-result' && message.requestId === requestId) {
