@@ -305,48 +305,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   .first-use-chart-details[open] summary::after { transform: translateY(-25%) rotate(225deg); }
   .first-use-chart-details summary:hover { color: var(--accent); }
-  .rhythm{scroll-margin-top:220px}
-  .rhythm summary{padding-block:4px;color:var(--text)}
-  .rhythm summary strong{color:var(--accent);font-size:1.35em;font-weight:700;white-space:nowrap}
-  .rh-stages>div{display:grid;grid-template-columns:6.6em 1fr;gap:8px;border-top:1px solid var(--line);padding:12px 0;color:var(--text);font:13px/1.7 var(--sans)}
-  .rh-stages>div>b,.rh-row strong{color:var(--accent)}
-  .rh-stages strong:not(.first-use-number){color:var(--ink)}
-  .rh-plot{font:12px/1.5 var(--sans);color:var(--text);--early:#b9acb2;--late:#c76988;font-variant-numeric:tabular-nums}
-  .rh-key{display:flex;align-items:center;gap:16px;margin:8px 0}
-  .rh-key span{display:flex;align-items:center;gap:6px}
-  .rh-key span:before{content:'';width:14px;height:6px;border-radius:4px;background:var(--early)}
-  .rh-key span+span:before{background:var(--late)}
-  .rh-zoom{border:1px solid var(--line);border-radius:6px;background:transparent;font:16px/1 var(--sans);padding:4px 6px;color:var(--accent)}
-  .rh-key .rh-zoom{margin-left:auto}
-  .rh-plot button.rh-row{display:grid;grid-template-columns:5em minmax(0,1fr);text-align:left;align-items:center;border:0;border-radius:0;background:transparent;padding:0;width:100%;font:inherit;color:var(--ink)}
-  .rh-row>span{display:grid;gap:4px;padding:9px 0;position:relative;background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/25% 100%;border-right:1px solid var(--line)}
-  .rh-row i{display:flex;align-items:center;height:12px;font-style:normal;pointer-events:none}
-  .rh-row i:before{content:"";width:var(--bar);height:10px;background:var(--early);border-radius:3px}
-  .rh-row i+i:before{background:var(--late)}
-  .rh-row strong{position:absolute;left:calc(100% + 3px);width:48px;text-align:right;white-space:nowrap;font:700 11px/1.2 var(--sans);font-variant-numeric:tabular-nums}
-  .rh-row i:first-child strong{color:var(--text)}
-  .rh-stages>div,.rh-plot button.rh-row{cursor:pointer;transition:background-color .18s,box-shadow .18s}
-  .rh-stages>div.active,.rh-plot button.rh-row.active{background:color-mix(in srgb,var(--accent) 8%,transparent)}
-  .rh-stages>div.active strong,.rh-row.active b{color:var(--accent)}
-  .rh-row.active i:first-child:before{background:#95828c}
-  .rh-row.active i+i:before{background:var(--accent)}
-  .rh-row.muted i:before{opacity:.42}
-  .rh-stages>div.muted span,.rh-stages>div.muted b{opacity:.5}
-  .rh-row i:before,.rh-stages>div :is(span,b){transition:opacity .18s,background-color .18s}
-  .rh-row[aria-pressed=true] b,.rh-stages [aria-pressed=true]>b{text-decoration:underline;text-underline-offset:4px}
-  .rh-plot .rh-key{margin-right:-52px}
-  .rh-axis{display:flex;justify-content:space-between;margin:4px -8px 0 56px;font-size:11px;color:var(--muted)}
-  .rh-plot{padding-right:54px}
-  .rh-full{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:min(1140px,calc(100vw - 68px));--line:#eae3e0;--ink:#2e1d23;--text:#51444b;--muted:#7e7076;--accent:#8f2949}
-  .rh-full>div{min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;padding:24px;color:var(--text);font:14px/1.65 var(--sans)}
-  .rh-full h4{font:700 19px/1.5 var(--sans);color:var(--ink);margin:0 0 10px}
-  .rh-full .rh-stages>div{font-size:14px;padding:18px 0}
-  .rh-full .rh-plot{margin:auto 0;padding-block:24px;font-size:13px}
-  .rh-full .rh-row>span{padding-block:13px}
-  .rh-full .rh-key{margin:0 0 10px 65px}
-  .rh-full .rh-axis{margin-left:60px}
-  .rh-full small{color:var(--muted);margin-top:6px}
-  @media(max-width:975px){.rh-full{grid-template-columns:1fr;width:min(560px,calc(100vw - 62px))}.rh-full>div{padding:12px}.rh-full .rh-key{margin-left:0}.rh-full .rh-plot{font-size:12px}.rh-full .rh-stages>div,.rh-stages>div{font-size:12px;grid-template-columns:6em 1fr;padding:10px 0}.rh-full .rh-axis{margin-left:54px}.first-use-chart-preview:has(.rh-full) form{position:sticky;top:0;z-index:2}}
   .similarity{margin-top:8px;position:relative;background:white;width:100%}
   .similarity svg{display:block;width:100%;height:auto;font-family:var(--sans);cursor:crosshair;touch-action:pan-y}
   .similarity .sim-focus{position:absolute;pointer-events:none;top:1%;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;padding:4px 8px;border-radius:6px;background:#fff;box-shadow:0 1px 8px #2e1d2326;color:#51444b;font:12px/1.5 var(--sans)}
@@ -396,7 +354,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .first-use-chart-preview form button:focus-visible { outline:2px solid white;outline-offset:-4px }
   .first-use-chart-preview .feed-full:has(.feed-source) { width:fit-content;max-width:calc(100vw - 56px) }
   .first-use-chart-preview .feed-view .feed-back { color:white }
-  .first-use-chart-preview :is(.rh-full>div,.mode-bars.full .mode-panel,.similarity) { background:#fff }
+  .first-use-chart-preview :is(.mode-bars.full .mode-panel,.similarity) { background:#fff }
   .first-use-chart-preview img { display: block; width: auto; height: auto; max-width: calc(100vw - 58px); max-height: calc(100dvh - 84px); object-fit: contain; }
   .device-embed .device-phone-stage { gap: 20px; padding: 24px 18px 17px; }
   .device-scene-tabs { display: flex; gap: 4px; margin: 12px 0 14px; border-bottom: 1px solid var(--line); }
@@ -450,7 +408,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .ms-scroll thead th:nth-child(-n+2){z-index:3}
   .ms-scroll button{display:block;width:100%;font:inherit;text-align:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer;white-space:nowrap;height:100%}
   .ms-scroll thead button{font-size:inherit}
-  .ms-scroll tbody th{color:#2e1d23}
+  .ms-scroll tbody th{color:#2e1d23;font-weight:400}
   .ms-scroll th span{color:#807177;font-weight:400;margin-right:5px;font-variant-numeric:tabular-nums}
   .ms-scroll i{display:block;width:var(--dot);height:var(--dot);background:#8f2949;border-radius:50%;margin:auto;transition:opacity .18s,transform .18s}
   .ms-scroll .ms-lit{background:#f9eaee;color:#8f2949}
@@ -466,6 +424,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .ms-scroll:not(.ms-full) thead th{height:24px}
   .ms-scroll:not(.ms-full) thead button{font-size:min(10px,2.27cqw);letter-spacing:-.04em;white-space:normal;line-height:1.04}
   .ms-scroll:not(.ms-full) thead th:is(:nth-child(4),:nth-child(5)){width:6.65%}
+  .ms-point:is(:hover,:focus-visible) i{transform:scale(1.45);opacity:1;box-shadow:0 0 0 3px #db94aa77}
+  .ms-point:focus-visible{outline:2px solid #b34e70;outline-offset:-2px}
+  .ms-detail{margin:auto;padding:0;width:min(510px,calc(100vw - 32px));max-height:85dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--text);font:15px/1.65 var(--sans);box-shadow:0 18px 70px #15091238}
+  .ms-detail::backdrop{background:#21131d73;backdrop-filter:blur(4px)}
+  @media(prefers-reduced-motion:no-preference){
+    @keyframes ms-shade{from{opacity:0}to{opacity:1}}
+    .ms-detail[open]::backdrop{animation:ms-shade 300ms ease-out}
+    .ms-detail.returning::backdrop{animation:ms-shade 240ms ease-in reverse both}
+  }
+  .ms-detail article{padding:clamp(18px,4vw,30px)}
+  .ms-detail button{float:right;margin:-6px -6px 0 0;width:36px;height:36px;border-radius:50%;border:0;background:var(--control);color:var(--ink);font:22px/1 var(--sans);cursor:pointer}
+  .ms-date{font-size:13px;font-weight:600;color:var(--accent)}
+  .ms-detail h3{margin:5px 0 18px;color:var(--ink);font:700 23px/1.4 var(--sans)}
+  .ms-detail h4{margin:0 0 12px;color:var(--ink);font-size:15px}
+  .ms-detail section{border-top:1px solid var(--line);padding-top:16px}
+  .ms-lines{display:grid;grid-template-columns:42px 1fr;gap:10px;margin-bottom:16px}
+  .ms-detail section:last-child .ms-lines:last-child{margin-bottom:0}
+  .ms-lines b{color:var(--accent)}
+  .ms-lines ul{margin:0;padding-left:17px}
+  .ms-lines li+li{margin-top:5px}
+  .ms-lines li::marker{color:var(--accent)}
   .ms-full{overflow:auto;overscroll-behavior:contain;width:min(1120px,calc(100vw - 36px));max-height:calc(100dvh - 96px);--role:11%;--topic:22%;--dot:11px;font-size:clamp(13px,1.25vw,16px);border-radius:15px}
   .ms-full :is(th,td){height:clamp(32px,4.32dvh,46px)}
   .ms-full thead button{writing-mode:horizontal-tb;transform:none;font-size:inherit}
@@ -493,17 +472,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .balance-svg [data-flow]{transition:opacity .18s}
   .balance-svg [data-node]{cursor:pointer;outline:none}
   .balance-svg .quiet{opacity:.3}
-  .balance-svg .lit rect{fill:#fff4f6;stroke:#ac395d;stroke-width:6}
-  .balance-svg [data-node]:is(:focus-visible,[aria-pressed=true]) rect{fill:#f5dce4;stroke:#8f2949;stroke-width:9}
-  .balance-svg .lit path{stroke:#a5234c;stroke-width:8}
+  .balance-svg [data-node].lit>rect:first-child{stroke:#ac395d;stroke-width:2}
+  .balance-svg [data-node]:is(:focus-visible,[aria-pressed=true])>rect:first-child{stroke:#8f2949;stroke-width:3}
+  .balance-svg g.lit:not([data-node]){stroke:#a5234c;stroke-width:2.5}
   .balance-map .feed-tools{margin-top:8px}
-  .balance-readout{font:12px/1.6 var(--sans);color:var(--text);margin-top:8px;min-height:3.2em}
-  .balance-inline .compact-flow{width:92%;margin:8px auto 12px}
-  .compact-flow path{stroke-width:13}
-  .compact-flow path[stroke-dasharray]{stroke-dasharray:42 34}
-  .compact-flow .lit path{stroke-width:18}
-  .compact-flow .lit rect{stroke-width:12}
-  .balance-inline .balance-readout{min-height:1.6em}
+  @media (prefers-reduced-motion:no-preference) {
+    @keyframes balance-enter {
+      from { opacity:0; transform:translateY(6px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    .balance-inline .flow-enter, .balance-map .feed-tools {
+      animation:balance-enter 300ms cubic-bezier(.22,.8,.28,1) var(--delay,0ms) backwards;
+    }
+    .balance-map .feed-tools { --delay:270ms; }
+  }
+  .balance-inline .compact-flow{width:98%;margin:8px auto}
   .feed-grid :is(.feed-band,.feed-period,.feed-column){transition:opacity .18s,background-color .18s}
   .feed-grid .feed-faded{opacity:.36}
   .feed-full .feed-grid :is(.feed-period,.feed-column){cursor:pointer}
@@ -512,7 +495,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .feed-grid .feed-period.feed-lit{color:var(--accent)}
   .feed-grid .feed-period.feed-lit i,.feed-full .feed-column.feed-lit:before{background:var(--berry);color:white}
   @media(prefers-reduced-motion:reduce){.feed-grid :is(.feed-band,.feed-period,.feed-column){transition:none}}
-  .balance-full{width:min(1440px,calc(100vw - 48px),calc(240dvh - 240px))}
+  .balance-full{width:min(1440px,calc(100vw - 48px),calc(126dvh - 124px))}
   .balance-full.large{width:max(1320px,140vw)}
   .balance-full .balance-readout{min-height:3.2em;color:white;font-size:14px;position:sticky;left:0;max-width:calc(100vw - 56px)}
   .first-use-chart-preview form .balance-scale{width:auto;border-radius:20px;padding-inline:16px;font-size:13px;color:white;margin-right:8px}
@@ -574,6 +557,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .feed-column{display:grid;grid-template-rows:subgrid;grid-row:span 3}
   .feed-column .feed-item{display:block;padding:10px 8px;border-top:1px solid var(--line)}
   .feed-column .feed-item b{margin-bottom:4px}
+  .feed-column .feed-item :is(span, strong){font-weight:400}
   .feed-column .feed-item span{padding-left:10px;text-indent:-10px;text-wrap:pretty}
   .feed-column .feed-item span:before{content:"•  "}
   .feed-view .feed-source{display:block;margin:auto;max-height:calc(100dvh - 150px);max-width:100%;object-fit:contain}
@@ -801,16 +785,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
     <h3 data-topic="equipment">设备使用</h3>
     <div data-topic="equipment" class="device-scene-tabs first-use-tabs equipment-tabs" role="tablist" aria-label="设备使用">
-      <button type="button" role="tab" id="first-use-assistant-tab" aria-controls="first-use-assistant" aria-selected="false" tabindex="-1">设备助手 v1.0</button>
-      <button type="button" role="tab" id="first-use-voc-tab" aria-controls="first-use-voc" aria-selected="true">退机 VOC</button>
+      <button type="button" role="tab" id="first-use-assistant-tab" aria-controls="first-use-assistant" aria-selected="true">设备助手 v1.0</button>
+      <button type="button" role="tab" id="first-use-voc-tab" aria-controls="first-use-voc" aria-selected="false" tabindex="-1">退机 VOC</button>
     </div>
-    <div data-topic="equipment" role="tabpanel" id="first-use-assistant" aria-labelledby="first-use-assistant-tab" tabindex="0" hidden>
+    <div data-topic="equipment" role="tabpanel" id="first-use-assistant" aria-labelledby="first-use-assistant-tab" tabindex="0">
       <ul>
         <li><strong>4 分钟视频切成 7 步：</strong>Start → 完成页日均 <strong class="first-use-number">87.5%</strong></li>
         <li><strong>内容不是“点进即走”：</strong>平均总停留约 2&nbsp;m35s，<span style="white-space:nowrap">阅读进度 <strong class="first-use-number">58%</strong></span></li>
       </ul>
     </div>
-    <div data-topic="equipment" role="tabpanel" id="first-use-voc" aria-labelledby="first-use-voc-tab" tabindex="0">
+    <div data-topic="equipment" role="tabpanel" id="first-use-voc" aria-labelledby="first-use-voc-tab" tabindex="0" hidden>
       <ul>
         <li><strong>无法开机／充电异常：</strong><strong class="first-use-number">90.8%</strong> 来自机内进液、污损或腐蚀（108/119）</li>
         <li>猜想：用户读了，但没有被理解和消化</li>
@@ -871,13 +855,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <p>Air1 Pro 奶量识别能力</p>
     </div>
     <div data-topic="pumping" role="tabpanel" id="rhythm" aria-labelledby="rhythm-tab" tabindex="0" hidden>
-    <ul class="rhythm">
-      <li><details class="first-use-chart-details">
-        <summary>从<strong>第几次</strong>开始有稳定信号？</summary>
-        <div class="rh-stages"></div>
-      </details></li>
-      <li><details class="first-use-chart-details"><summary><strong>哪些行为</strong>逐渐固定？</summary><div class="rh-plot"></div></details></li>
-    </ul>
+      <p>模式使用顺序/时长/档位偏好</p>
     </div>
   </div>
 </template>
@@ -949,12 +927,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     ];
     const refs=[['生长曲线','男婴生长曲线_2720x3520.png'],['排泄检查表','母乳喂养婴儿排泄检查表_2880x3024.png']];
     const esc=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;');
+    function formatFeedingLine(line) {
+      return emphasizePercentages(esc(line)).replace(/\d+\s*片/g, '<strong class="first-use-number">$&</strong>');
+    }
     const heading=i=>bands[Math.floor(i/2)]+' · '+phases[i][0];
     const bandHTML=bands.map(label=>`<div class="feed-band">${label}</div>`).join('');
     const indicators=['生长曲线','小便','大便'];
     const focusByBand=[[0,1,2],[0,1],[2]];
     const priority=(i,j)=>focusByBand[Math.floor(i/2)].includes(j)?'primary':'secondary';
-    const items=i=>phases[i].slice(1).map((lines,j)=>`<div class="feed-item" data-priority="${priority(i,j)}"><b>${indicators[j]}</b><div>${lines.map(line=>`<span>${emphasizePercentages(esc(line))}</span>`).join('')}</div></div>`).join('');
+    const items=i=>phases[i].slice(1).map((lines,j)=>`<div class="feed-item" data-priority="${priority(i,j)}"><b>${indicators[j]}</b><div>${lines.map(line=>`<span>${formatFeedingLine(line)}</span>`).join('')}</div></div>`).join('');
     panel.classList.add('feeding');
     panel.innerHTML=`<div class="feed-view"><div class="feed-grid" role="group" aria-label="选择喂养阶段">${bandHTML}
       ${phases.map(([label],i)=>`<button type="button" class="feed-period" aria-label="${esc(heading(i))}"><span>${esc(['1–2日','3–4日','5日–6周','6周–<6月','6–24月'][i])}</span><i></i></button>`).join('')}</div>
@@ -964,7 +945,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     // 从当前可见高度过渡到新内容的自然高度，快速切换时沿用动画中的位置。
     info.innerHTML=indicators.map((label,row)=>
       `<div class="feed-item"><b>${label}</b><div class="feed-values">${phases.map((phase,i)=>
-        `<div data-phase="${i}" aria-hidden="true">${phase[row+1].map(line=>`<span>${emphasizePercentages(esc(line))}</span>`).join('')}</div>`
+        `<div data-phase="${i}" aria-hidden="true">${phase[row+1].map(line=>`<span>${formatFeedingLine(line)}</span>`).join('')}</div>`
       ).join('')}</div></div>`
     ).join('');
     const rows=Array.from(info.querySelectorAll('.feed-values'));
@@ -1050,85 +1031,110 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   function mountBalanceMap(panel){
-    const nodes=[
-      ['milk','ab',96,879,528,'母乳'],
-      ['other','c',96,1239,528,'其他奶类'],
-      ['direct','a',1224,519,552,'亲喂｜次数'],
-      ['bottle','b',1224,879,552,'母乳瓶喂｜ml'],
-      ['mix','c',1224,1239,552,'其他瓶喂｜ml'],
-      ['wet','a',2400,519,720,'小便｜湿尿片数'],
-      ['stool','b',2400,879,720,'大便｜次数 & 质量'],
-      ['weight','c',2400,1239,720,'身长｜体重'],
-      ['cdc','a',3300,519,564,'CDC 喂养评判标准'],
-      ['who','c',3300,1239,564,'WHO 0-2years\n生长曲线']
-    ];
-    const details={
-      a:'亲喂｜次数 · 吃的够不够（微观）',
-      b:'泵奶量 - 瓶喂量　>0 库存管理　<0 追奶计划',
-      c:'其他瓶喂｜ml · 长的好不好（宏观）',
-      ab:'母乳 · 亲喂｜次数、母乳瓶喂｜ml'
+    const pink='#f5e1e4',red='#8f2949',blue='#0c4793',gold='#ffd458',brown='#824924',ink='#2e1d23',gray='#51444b',rose='#e4aebd',sky='#799dc9';
+    const icons={
+      mom:'<circle cx="11" cy="6" r="5"/><path d="M1 26Q2 16 13 16M22 19C14 13 13 22 22 27C31 22 30 13 22 19Z"/>',
+      pump:'<ellipse cx="14" cy="14" rx="10" ry="12" fill="currentColor"/><ellipse cx="14" cy="8" rx="3" ry="1.6" stroke="white"/><path d="M6 17Q14 23 22 17" stroke="white"/>',
+      bottle:'<path d="M11 7Q11 0 14 0T17 7M8 7H20L23 11V28H5V11ZM5 11H23M10 16V21"/>',
+      wet:'<path d="M1 4H27V12Q27 24 19 24H9Q1 24 1 12ZM1 12Q10 13 10 24M27 12Q18 13 18 24"/>',
+      growth:'<path d="M2 2V26H27M7 21L13 10L19 14L26 4"/>'
     };
-    const txt=(x,y,value,size=48,weight=500,color='#51444b')=>
-      `<text x="${x}" y="${y+size*.33}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="middle">${value.replaceAll('&','&amp;').replaceAll('<','&lt;')}</text>`;
-    const head=(x,w,label,center=false)=>`<rect x="${x}" y="84" rx="48" width="${w}" height="180" fill="${center?'#8f2949':'#f5e1e5'}"/>${txt(x+w/2,174,label,78,700,center?'white':'#8f2949')}`;
-    const arrow=(x,y,d=-1)=>`M${x-d*18} ${y-18}l${d*18} 18l${-d*18} 18`;
-    const edge=(flow,line,tips,labels,dash=false)=>`<g data-flow="${flow}" pointer-events="none">
-      <g stroke="#cd6687" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <path d="${line}" ${dash?'stroke-dasharray="12 15"':''}/><path d="${tips}"/></g>${labels}</g>`;
-    const graph=`<svg class="balance-svg" viewBox="0 0 3960 1650" role="group" aria-label="供需平衡评估方法，选择节点高亮关联路径">
-      ${head(96,996,'供给｜奶源')}${head(1152,696,'哺乳喂养',true)}${head(1908,1212,'需求｜宝宝')}
-      <rect x="1153.5" y="319.5" width="693" height="1230" rx="60" fill="none" stroke="#f5e1e5" stroke-width="3"/>
-      ${edge('a','M360 858V666Q360 618 408 618H652 M930 618H1200',arrow(1200,618,1),txt(793,615,'稳定趋势'),true)}
-      ${edge('b','M645 978H729 M1125 978H1200',arrow(645,978)+arrow(1200,978,1),txt(928,921,'泵奶量 - 瓶喂量')+txt(928,984,'>0 库存管理',42,500,'#8f2949')+txt(928,1038,'<0 追奶计划',42,500,'#8f2949'))}
-      ${edge('c','M645 1338H760 M1032 1338H1200',arrow(1200,1338,1),txt(891,1335,'配比调整'),true)}
-      ${edge('a','M1869 618H1989 M2262 618H2382 M3141 618H3279',arrow(1869,618)+arrow(3141,618),txt(2125,586,'吃的够不够')+txt(2125,650,'（微观）',39,500,'#807177'))}
-      ${edge('b','M1869 978H1947 M2320 978H2382',arrow(1869,978),txt(2130,975,'是否吃好/健康'))}
-      ${edge('c','M1869 1338H1989 M2262 1338H2382 M3141 1338H3279',arrow(1869,1338)+arrow(3141,1338),txt(2125,1306,'长的好不好')+txt(2125,1370,'（宏观）',39,500,'#807177'))}
-      ${nodes.map(([id,flow,x,y,w,label])=>{
-        const soft=id==='other'||id==='stool',ref=x===3300;
-        const lines=label.split('\n');
-        return `<g role="button" tabindex="0" aria-pressed="false" data-node="${id}" data-flow="${flow}">
-          <rect x="${x+1.5}" y="${y+1.5}" width="${w-3}" height="195" rx="42" fill="white" stroke="${soft||x===1224?'#e9aaba':'#eae3e0'}" stroke-width="3" ${soft?'stroke-dasharray="9 6"':''}/>
-          ${lines.map((line,i)=>txt(x+w/2,y+96+(i-(lines.length-1)/2)*66,line,ref?47:62,ref?600:700,soft?'#807177':ref?'#51444b':'#2e1d23')).join('')}</g>`;
-      }).join('')}</svg>`;
-    // Keep the same nodes and directions, wrapping longer labels in the narrow column.
-    function compactGraph(){
-      const columns={96:[5,490],1224:[1210,650],2400:[2520,680],3300:[3370,685]};
-      const centers={519:620,879:1260,1239:1900};
-      const tip=(x,y,d=-1)=>`M${x-d*35} ${y-35}l${d*35} 35l${-d*35} 35`;
-      const band=(x,w,label,dark)=>`<rect x="${x}" y="0" width="${w}" height="290" rx="50" fill="${dark?'#8f2949':'#f5e1e5'}"/>${txt(x+w/2,145,label,130,700,dark?'white':'#8f2949')}`;
-      return `<svg class="balance-svg compact-flow" viewBox="0 0 4060 2180" role="group" aria-label="供需平衡评估方法，选择节点高亮关联路径">
-        ${band(0,1100,'供给｜奶源')}${band(1160,750,'哺乳喂养',true)}${band(1970,1230,'需求｜宝宝')}
-        <rect x="1160" y="350" width="750" height="1820" rx="64" fill="none" stroke="#f5e1e5" stroke-width="10"/>
-        ${edge('a','M250 1020V698Q250 620 328 620H1190',tip(1190,620,1),txt(800,525,'稳定趋势',101),true)}
-        ${edge('b','M520 1260H1190',tip(520,1260)+tip(1190,1260,1),txt(855,1150,'泵奶量 - 瓶喂量',86)+txt(855,1375,'>0 库存管理',94,500,'#8f2949')+txt(855,1510,'<0 追奶计划',94,500,'#8f2949'))}
-        ${edge('c','M520 1900H1190',tip(1190,1900,1),txt(850,1805,'配比调整',101),true)}
-        ${edge('a','M1880 620H2500 M3220 620H3350',tip(1880,620)+tip(3220,620),txt(2200,510,'吃的够不够',98)+txt(2200,727,'（微观）',92))}
-        ${edge('b','M1880 1260H2500',tip(1880,1260),txt(2200,1150,'是否吃好/健康',86))}
-        ${edge('c','M1880 1900H2500 M3220 1900H3350',tip(1880,1900)+tip(3220,1900),txt(2200,1790,'长的好不好',98)+txt(2200,2007,'（宏观）',92))}
-        ${nodes.map(([id,flow,x,y,,label])=>{
-          const [left,width]=columns[x],cy=centers[y],soft=id==='other'||id==='stool';
-          const lines=id==='cdc'?['CDC','喂养评判标准']:id==='who'?['WHO','0-2years','生长曲线']:label.split('｜');
-          return `<g role="button" tabindex="0" aria-pressed="false" data-node="${id}" data-flow="${flow}">
-            <rect x="${left}" y="${cy-200}" width="${width}" height="400" rx="52" fill="white" stroke="${soft||x===1224?'#e9aaba':'#eae3e0'}" stroke-width="9" ${soft?'stroke-dasharray="30 22"':''}/>
-            ${lines.map((line,i)=>txt(left+width/2,cy+(i-(lines.length-1)/2)*(lines.length===3?117:155),line,x===3300?102:id==='other'?105:line.length>4?107:120,i?500:700,soft?'#79676f':'#2e1d23')).join('')}</g>`;
-        }).join('')}</svg>`;
-    }
     let selected='';
     function draw(host){
-      host.innerHTML=(host.classList.contains('balance-inline')?compactGraph():graph)+'<div class="balance-readout" aria-live="polite"></div>';
-      const svg=host.querySelector('svg'),readout=host.querySelector('.balance-readout');
+      const mini=host.classList.contains('balance-inline');
+      const box=(x,y,w,h,fill,r=mini?5:13,stroke='none',dash=false)=>
+        `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" ${dash?'stroke-dasharray="5 4"':''}/>`;
+      const t=(x,y,s,size=mini?11:20,weight=700,color=ink,anchor='middle')=>
+        `<text x="${x}" y="${y+size*.33}" text-anchor="${anchor}" fill="${color}" font-size="${size}" font-weight="${weight}">${s}</text>`;
+      const node=(id,flow,body)=>`<g data-node="${id}" data-flow="${flow}" role="button" tabindex="0">${body}</g>`;
+      const icon=(key,x,y,color)=>`<g transform="translate(${x} ${y}) scale(${mini?.47:1})" fill="none" color="${color}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${icons[key]}</g>`;
+      const arrow=(flow,d,x,y,color,dash=false)=>{
+        const a=mini?3:6;
+        return `<g data-flow="${flow}" fill="none" stroke="${color}" stroke-width="${mini?1.2:1.8}" stroke-linecap="round" stroke-linejoin="round">
+          <path d="${d}" ${dash?'stroke-dasharray="5 4"':''}/><path d="M${x+a} ${y-a}l${-a} ${a}l${a} ${a}"/></g>`;
+      };
+      const cols=mini?[[2,124],[139,142],[294,124]]:[[30,345],[417,366],[825,345]];
+      const headings=['供｜奶从哪里来','喂｜宝宝实际怎么吃','需｜宝宝状态'];
+      const bands=cols.map(([x,w],i)=>{
+        const heading=mini?t(x+w/2,49,headings[i],11.5):
+          `<circle cx="${x+33}" cy="145" r="17" fill="${[red,brown,blue][i]}"/>`+
+          t(x+33,145,'0'+(i+1),15,700,'white')+t(x+64,145,headings[i],22,700,ink,'start');
+        return box(x,mini?35:116,w,mini?28:58,[pink,gold,'#dae8fd'][i])+heading+
+          box(x,mini?70:196,w,mini?162:321,'none',mini?7:16,[pink,red,blue][i]);
+      });
+      function card(id,flow,col,row,name,sub,badge='',symbol=''){
+        const demand=col===2,other=row===2&&!demand;
+        const [left,width]=cols[col],pad=mini?5:18,x=left+pad,w=width-2*pad;
+        const y=mini?76+row*(demand?58:51):216+row*(demand?126:99);
+        const h=mini?(demand?53:46):(demand?110:78),cy=y+h/2;
+        const c=demand?blue:other?brown:red,soft=!symbol;
+        const labelX=mini?x+w/2+(symbol?7:0):soft?x+w/2:x+63;
+        const titleY=cy-(sub?(mini?9:14):0);
+        let body=box(x,y,w,h,soft?'white':demand?'#ebf3fe':other?'#ffeaac':pink,mini?5:12,soft?(other?gold:pink):'none',soft);
+        if(symbol)body+=icon(symbol,mini?labelX-name.length*5.8-16:x+13,mini?titleY-7:cy-14,c);
+        body+=t(labelX,titleY,name,mini?11.6:20,700,soft?'#807177':ink,mini||soft?'middle':'start');
+        if(sub)body+=t(mini?x+w/2:labelX,mini?cy+10:cy+16,sub,mini?(id==='pump'?8.5:9.6):15,500,soft?'#807177':gray,mini||soft?'middle':'start');
+        if(badge&&!mini){
+          const bw=badge==='ml'?42:badge==='次数'?45:badge==='次数/时长'?76:84;
+          const bx=x+w-12-bw/2,by=sub?y+26:cy;
+          body+=box(bx-bw/2,by-12.5,bw,25,demand?sky:other?'#c49b65':rose,14)+t(bx,by,badge,13);
+        }
+        return node(id,flow,body);
+      }
+      const cards=[
+        card('directMilk','a',0,0,'亲喂的母乳','母乳直接喂给宝宝'),
+        card('pump','bd',0,1,'母乳泵出','吸奶器吸出，记录泵出量 ml','','pump'),
+        card('other','c',0,2,'其他奶源','如配方奶等'),
+        card('direct','a',1,0,'亲喂','','次数/时长','mom'),
+        card('bottle','bd',1,1,'母乳瓶喂','记录宝宝实际喝下的量','ml','bottle'),
+        card('mix','c',1,2,'其他瓶喂','记录宝宝实际喝下的量','ml','bottle'),
+        card('wet','abc',2,0,'小便｜湿尿片','参考 CDC 月龄建议','次数','wet'),
+        card('growth','abc',2,1,'生长曲线','参考 WHO 0-2 years','体重｜身长','growth'),
+        node('trend','abc',mini?box(299,192,114,34,'white',5,'#dae8fd',true)+t(356,202,'在正常范围内，',9.6,500,gray)+t(356,216,'重点关注连续趋势稳定性',9.6,500,gray):box(843,468,309,32,'white',10,'#dae8fd',true)+t(997,484,'在正常范围内，重点关注连续趋势稳定性',13,500,gray))
+      ];
+      const arrows=['a','b','c'].map((f,i)=>{
+        const y=mini?99+i*51:256+i*99;
+        return arrow(f,mini?`M143 ${y}H123`:`M434 ${y}H365`,mini?123:365,y,i===2?gold:rose,i!==1);
+      }).join('')+arrow('abc',mini?'M298 151H284':'M842 357H789',mini?284:789,mini?151:357,sky);
+      const [x,y,w,h]=mini?[139,244,279,128]:[417,577,753,344];
+      const formula=['母乳泵出','母乳瓶喂','喂养差值'].map((s,i)=>{
+        const cx=mini?188+90*i:540+253*i,cy=mini?294:715;
+        return node('term'+i,'d',box(cx-(mini?37:98.5),cy-(mini?17:38.5),mini?74:197,mini?34:77,i===2?red:pink)+
+          t(cx,cy-(mini?6:13),s,mini?11:20,700,i===2?'white':ink)+t(cx,cy+(mini?8:14),'ml',mini?10:15,500,i===2?'white':ink))+
+          (i===2?'':t(cx+(mini?45:126.5),cy,i?'=':'−',mini?15:24));
+      }).join('');
+      const outcomes=['差值 > 0','差值 &lt; 0'].map((s,i)=>{
+        const cy=mini?328+i*25:817+i*42,cx=mini?176:507;
+        return node('result'+i,'d',box(cx-(mini?26:46),cy-(mini?9:14.5),mini?52:92,mini?18:29,pink,15)+
+          t(cx,cy,s,mini?10:16,700,red)+t(mini?206:569,cy,`<tspan font-weight="700">${i?'有缺口':'有结余'}</tspan> → ${i?'早中期｜追奶计划':'早期｜库存管理，晚期｜减奶计划'}`,mini?9.7:16,500,gray,'start'));
+      }).join('');
+      const hh=mini?26:69;
+      host.innerHTML=`<svg class="balance-svg ${mini?'compact-flow':''}" viewBox="0 0 ${mini?'420 375':'1200 947'}" role="group" aria-label="供需平衡评估方法，选择节点高亮关联路径">
+        <g class="flow-enter">${mini?box(2,0,416,29,red)+t(210,14.5,'主线｜宝宝吃的够不够？',14,700,'white'):box(30,24,1140,72,red,16)+t(600,60,'主线｜宝宝吃的够不够？',33,700,'white')}
+        </g>
+        ${bands.map((band,i)=>`<g class="flow-enter" style="--delay:${55+i*55}ms">${band}${cards.slice(i*3,i*3+3).join('')}</g>`).join('')}
+        <g class="flow-enter" style="--delay:195ms">${arrows}</g>
+        <g class="flow-enter" style="--delay:245ms">
+        <g data-flow="d" stroke="${rose}" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${mini?1.4:1.8}">
+          <path stroke-dasharray="5 5" d="${mini?'M64 235V332Q64 341 73 341H134':'M202 523V782Q202 797 217 797H408'}"/>
+          <path d="${mini?'M130 337l4 4-4 4':'M402 791l6 6-6 6'}"/>
+        </g>
+        ${box(x,y,w,h,'white',mini?6:16,pink)}${box(x,y,w,hh,pink,mini?6:16)}${box(x,y+hh/2,w,hh/2,pink,0)}
+        ${t(x+w/2,y+hh/2,'辅线｜妈妈奶水够不够？',mini?13:30)}
+        ${formula}${mini?box(145,314,267,52,'none',6,red,true):box(442,786,703,103,'none',12,red,true)}${outcomes}
+        </g>
+      </svg>`;
+      const svg=host.firstElementChild,controls=svg.querySelectorAll('[data-node]');
       function paint(id){
-        const flow=nodes.find(n=>n[0]===id)?.[1]||'';
+        const flow=svg.querySelector('[data-node="'+id+'"]')?.dataset.flow||'';
         svg.querySelectorAll('[data-flow]').forEach(el=>{
           const match=[...flow].some(f=>el.dataset.flow.includes(f));
           el.classList.toggle('quiet',!!flow&&!match);
           el.classList.toggle('lit',match);
           if(el.dataset.node)el.setAttribute('aria-pressed',String(el.dataset.node===selected));
         });
-        readout.textContent=details[flow]||'点击节点查看关联路径，再次点击取消高亮';
       }
-      svg.querySelectorAll('[data-node]').forEach(el=>{
+      controls.forEach(el=>{
         const id=el.dataset.node;
         el.onpointerenter=e=>{if(!selected&&e.pointerType==='mouse')paint(id)};
         el.onpointerleave=()=>paint(selected);
@@ -1140,7 +1146,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return ()=>paint(selected);
     }
     panel.classList.add('balance-map');
-    panel.innerHTML='<div class="feed-view"><div class="balance-inline"></div><div class="feed-tools"><button type="button" aria-haspopup="dialog">查看全图 ⤢</button></div></div>';
+    panel.innerHTML='<div class="feed-view"><div class="balance-inline"></div><div class="feed-tools">点击节点锁定关联路径<button type="button" aria-haspopup="dialog">查看全图 ⤢</button></div></div>';
     const refresh=draw(panel.querySelector('.balance-inline'));
     panel.querySelector('button').onclick=()=>{
       chartPreview.setAttribute('aria-label','供需平衡评估方法');
@@ -1171,7 +1177,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       ['Mom & Baby','首次哺乳与初乳',[1]],
       ['Baby','新生儿喂养频率',[2]],
       ['Baby','新生儿体重变化',[2,3,4]],
-      ['Mom','泌乳启动与生理乳胀',[2,3]],
+      ['Mom','泌乳启动与生理性乳胀',[2,3]],
       ['Baby','排尿与粪便转变',[2,3]],
       ['Baby','识别喂养信号',[1,2,3,4,5,6,7,8,9,10,11]],
       ['Mom','乳头疼痛与乳腺炎',[2,3,4,5,6,7,8]],
@@ -1188,12 +1194,72 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       ['Baby','口腔探索与乳牙萌出',[9,10,11]],
       ['Baby','辅食添加准备',[10,11]]
     ];
+    // 飞书《0–6个月婴儿喂养milestone》 revision 235
+    const detailsByTopic=[[["出生当天", {"宝宝": ["新生儿出生后可出现寻乳、张口及吸吮行为。", "宝宝正在建立吸吮、吞咽与呼吸的协调。"], "妈妈": ["WHO建议在出生后1小时内开始母乳喂养。", "初乳量较少，富含免疫球蛋白等生物活性成分。"]}]], [["出生1–3天", {"宝宝": ["母乳喂养新生儿通常每24小时哺乳8–12次。", "部分新生儿较为嗜睡，早期足月儿（孕37–38周出生）尤其需要关注有效进食；必要时唤醒喂养。"], "妈妈": ["频繁且有效的吸吮有助于建立乳汁供应。", "观察24小时内有效进食次数与吞咽情况；难以唤醒或无法进食应及时就医。"]}]], [["出生1–5天", {"宝宝": ["出生后数日内可出现生理性体重下降。", "体重下降超过出生体重的10%需要进一步评估。"], "妈妈": ["体重下降率＝（出生体重－当前体重）÷出生体重×100%。", "超过10%时应评估喂养、脱水及相关疾病风险。"]}], ["出生7–14天", {"宝宝": ["新生儿常在出生后7–14天恢复出生体重。", "若出生后14天仍未恢复出生体重，建议评估喂养情况。", "NICE建议3周仍未恢复时进一步评估并考虑转诊。"], "妈妈": ["复测体重有助于评估摄入及生长趋势。"]}]], [["产后约2–5天", {"宝宝": ["随着乳汁分泌量增加，宝宝的吞咽动作可能更加明显。", "乳晕周围明显胀满或水肿时，宝宝可能难以充分含接乳房。"], "妈妈": ["产后约2–4天，乳汁分泌量通常明显增加，乳房可能出现饱满或胀满感。", "乳晕水肿影响含接时，可在专业人员指导下采用反向压力软化法（Reverse Pressure Softening，RPS），帮助软化乳晕周围组织。"]}]], [["出生3–7天", {"宝宝": ["胎便通常由深绿色、黏稠状逐渐过渡为金黄色的母乳便。", "出生第5天起，通常每日应有至少6片湿尿布。"], "妈妈": ["尿量与粪便转变可辅助评估摄入，需结合体重及哺乳表现。"]}]], [["0–6个月", {"宝宝": ["寻乳、张嘴、将手放至口边可能提示饥饿。", "减慢吸吮、松口或转头可能提示饱腹。"], "妈妈": ["可在出现早期饥饿信号时回应喂养。", "明确出现饱腹信号时，应尊重宝宝停止进食的意愿。"]}]], [["产后0–3个月，早期重点", {"宝宝": ["含接不充分时，宝宝可能频繁松口或吞咽减少。", "妈妈发生乳腺炎时，通常仍可按需哺乳。"], "妈妈": ["乳头疼痛或皲裂可能与含接、乳头受压等因素有关，持续疼痛应接受专业评估。", "乳腺炎可表现为乳房局部红、肿、热、痛，可能伴发热、寒战或全身不适。", "出现乳房局部疼痛及全身不适时，应及时就医。避免用力深部按摩或为排空乳房而过度吸奶。", "乳腺炎属于乳房炎症谱系，部分情况可合并细菌感染，抗菌治疗由医生评估。"]}]], [["1个月", {"宝宝": ["有效哺乳时可观察到规律吸吮与吞咽。", "每日哺乳8–12次较常见，次数本身不能证明摄入充足。"], "妈妈": ["结合含接、吞咽、排泄及体重变化评估哺乳有效性。", "单次吸奶器吸出量不能直接代表全天泌乳量。"]}]], [["产后2–3周、约6周、约3个月重点推荐", {"宝宝": ["部分宝宝可能在数小时内以较短间隔反复吃奶，这种模式称为密集吃奶。", "密集吃奶在出生后前3–4个月较常见，部分宝宝集中在傍晚，也可发生在其他时段。", "发生时间与持续时长存在个体差异。"], "妈妈": ["密集吃奶可见于母乳及奶瓶喂养，可根据宝宝的饥饱信号回应喂养。", "频繁吃奶本身不能证明乳汁不足，应结合吞咽、尿量及体重增长评估摄入。"]}]], [["约6周后较常见", {"宝宝": ["部分母乳喂养宝宝约6周后排便间隔可延长至数天。", "排便次数减少时，大便仍可能柔软。"], "妈妈": ["排便频率降低不等同于便秘，应结合性状和排便表现判断。", "硬便、便血、明显腹胀或进食减少时应咨询医生。"]}]], [["产后约6周", {"妈妈": ["产后最初数周，乳房胀满感可能逐渐减弱，约6周时部分妈妈会感觉乳房较早期柔软。乳房变软本身不能证明乳汁供应减少。结合宝宝的吞咽、排尿和体重增长评估摄入。"]}]], [["1-2个月内", {"宝宝": ["胃内容物反流至食管或口腔，可表现为少量溢奶。", "胃食管连接处功能尚未成熟是相关因素之一。"], "妈妈": ["进食、精神状态及生长正常时，少量溢奶通常可观察。", "绿色或带血呕吐、喷射性呕吐、拒奶或生长不佳应及时就医。"]}]], [["产后1–2个月重点科普", {"宝宝": ["乳汁流速过快时宝宝可能咳呛、松口或表现烦躁。", "喂养表现需结合乳汁流速及其他因素评估。"], "妈妈": ["乳汁供应持续超过婴儿需求时，可能反复胀满或不适。", "避免自行增加吸奶以追求排空；持续不适应接受专业评估。"]}]], [["产后1–3个月重点", {"宝宝": ["健康纯母乳喂养婴儿在1–3个月期间，哺乳次数可能减少，单次摄入量可能增加。", "部分宝宝随着哺乳经验增加，单次哺乳时间可能缩短。"], "妈妈": ["研究观察到1–6个月期间单次哺乳时长逐渐缩短，24小时总乳汁摄入量相对稳定。", "哺乳时间缩短不一定表示摄入减少，应结合排尿、吞咽及体重增长判断。"]}]], [["返岗前数周；可于3–4个月重点科普", {"宝宝": ["宝宝可能需要时间适应其他照护者喂养。", "亲喂与瓶喂交替期间，进食节奏可能变化。"], "妈妈": ["可在返岗前数周练习吸奶并规划工作期间的吸奶时间。", "储奶计划结合返岗日期、分离时长及实际需求制定。"]}]], [["约3–4个月重点科普", {"宝宝": ["宝宝可能因关注声音或人物而在喂养中转头、松口。", "部分宝宝在安静环境中更容易持续吸吮。"], "妈妈": ["可减少喂养环境中的声音和人员活动干扰。", "结合全天摄入及体重增长评估，避免强迫喂养。"]}]], [["有吸奶或储奶需求时；3–6个月可重点科普", {"宝宝": ["母婴分离时可使用安全储存的挤出母乳。", "瓶喂仍应回应宝宝的饥饱信号。"], "妈妈": ["暂时无法亲喂时，可参考原有哺乳频率安排吸奶。", "CDC建议新鲜母乳在≤25°C室温下最多4小时，约4°C冷藏最多4天。", "≤−18°C冷冻6个月内使用最佳，最长12个月可接受。"]}]], [["约4–6个月", {"宝宝": ["宝宝可能流口水、将手或物品放入口中。", "第一颗乳牙常在约6个月萌出，个体差异较大。"], "妈妈": ["流口水和啃咬不能单独确定牙齿即将萌出。", "若宝宝咬乳，可轻柔解除含接，避免牵拉乳头。"]}]], [["约6个月", {"宝宝": ["准备信号包括头颈控制稳定、支撑下坐稳，以及能将食物向口腔后部转移并吞咽。", "对成人进食感兴趣不足以单独判断准备度。"], "妈妈": ["通常建议约6个月且具备发育准备信号时开始辅食。", "CDC不建议满4个月前添加辅食。"]}]]];
+    const ages=['出生当天','出生第 1–3 天','出生第 4–7 天','第 2 周','第 3 周','第 6 周','第 2 个月','第 3 个月','第 4 个月','第 5 个月','第 6 个月'];
+    const detail=document.createElement('dialog');
+    detail.className='ms-detail';
+    detail.setAttribute('aria-labelledby','ms-detail-title');
+    document.body.append(detail);
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let origin,flight;
+    function dotFrame(dot,box){
+      const x=dot.left+dot.width/2-box.left-box.width/2;
+      const y=dot.top+dot.height/2-box.top-box.height/2;
+      return {transform:`translate(${x}px,${y}px) scale(${dot.width/box.width},${dot.height/box.height})`,borderRadius:'50%',backgroundColor:'#902948'};
+    }
+    function dismiss(event){
+      event.preventDefault();
+      if(detail.classList.contains('returning')) return;
+      if(reduced.matches || !origin.isConnected) return detail.close();
+      detail.classList.add('returning');
+      if(flight?.playState==='running'){
+        flight.updatePlaybackRate(-1.6);
+      }else{
+        flight=detail.animate([{transform:'none'},dotFrame(origin.getBoundingClientRect(),detail.getBoundingClientRect())],
+          {duration:250,easing:'cubic-bezier(.48,0,.78,.46)',fill:'forwards'});
+      }
+      flight.onfinish=()=>detail.close();
+    }
+    detail.addEventListener('close',()=>{
+      flight?.cancel();
+      flight=null;
+      detail.classList.remove('returning');
+    });
+    detail.addEventListener('click',event=>{if(event.target===detail) dismiss(event)});
+    detail.addEventListener('cancel',dismiss);
+    detail.addEventListener('submit',dismiss);
+    function openDetail(point){
+      const row=Number(point.dataset.row),col=Number(point.dataset.col);
+      origin=point.querySelector('i');
+      const dot=origin.getBoundingClientRect();
+      const sections=detailsByTopic[row].filter((_,i)=>row!==2 || col===2 || i===(col===3?1:0));
+      detail.innerHTML=`<article>
+        <form method="dialog"><button aria-label="关闭详情" autofocus>×</button></form>
+        <div class="ms-date">科普推荐时间 · ${ages[col]}</div>
+        <h3 id="ms-detail-title">${topics[row][1]}</h3>
+        ${sections.map(([period,groups])=>`<section><h4>${period}</h4>
+          ${Object.entries(groups).map(([label,lines])=>`<div class="ms-lines"><b>${label}</b><ul>${lines.map(line=>'<li>'+line.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</li>').join('')}</ul></div>`).join('')}
+        </section>`).join('')}
+        </article>`;
+      detail.showModal();
+      detail.scrollTop=0;
+      if(reduced.matches) return;
+      const box=detail.getBoundingClientRect();
+      const start=dotFrame(dot,box);
+      const surface=getComputedStyle(detail).backgroundColor;
+      flight=detail.animate([
+        start,
+        {transform:'none',borderRadius:'22px',backgroundColor:surface}
+      ],{duration:380,easing:'cubic-bezier(.2,.63,.34,1)'});
+      detail.querySelector('article').animate([{opacity:0},{opacity:1}],{delay:65,duration:175,fill:'backwards'});
+    }
     let pinned='';
     function render(host){
       host.innerHTML=`<table aria-label="妈妈宝宝里程碑"><colgroup><col style="width:var(--role)"><col style="width:var(--topic)"><col span="11"></colgroup>
         <thead><tr><th scope="col">角色</th><th scope="col">话题</th>${dates.map((date,i)=>`<th scope="col" data-key="c${i+1}"><button type="button">${date}</button></th>`).join('')}</tr></thead>
         <tbody>${topics.map(([role,name,points],i)=>`<tr data-key="r${i}"><td>${role}</td><th scope="row"><button type="button" aria-label="${name}，${points.map(n=>dates[n-1]).join('、')}"><span>${String(i+1).padStart(2,'0')}</span>${name}</button></th>
-        ${dates.map((date,j)=>points.includes(j+1)?`<td aria-label="${date} · ${name}"><i></i></td>`:'<td></td>').join('')}</tr>`).join('')}</tbody></table>`;
+        ${dates.map((date,j)=>points.includes(j+1)?`<td><button type="button" class="ms-point" data-row="${i}" data-col="${j}" aria-haspopup="dialog" aria-label="${name}，${ages[j]}，查看详情"><i></i></button></td>`:'<td></td>').join('')}</tr>`).join('')}</tbody></table>`;
       const table=host.querySelector('table'),heads=[...table.tHead.rows[0].cells].slice(2);
       function paint(key){
         const row=key.startsWith('r')?Number(key.slice(1)):-1;
@@ -1216,6 +1282,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       host.onpointerover=e=>{if(!pinned&&e.pointerType==='mouse')paint(e.target.closest('[data-key]')?.dataset.key||'')};
       host.onpointerleave=()=>paint(pinned);
       host.onclick=e=>{
+        const point=e.target.closest('.ms-point');
+        if(point) return openDetail(point);
         const key=e.target.closest('[data-key]')?.dataset.key||'';
         pinned=pinned===key?'':key;
         paint(pinned);
@@ -1223,7 +1291,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       paint(pinned);
       return ()=>paint(pinned);
     }
-    panel.innerHTML='<div class="ms-scroll"></div><div class="feed-tools ms-footer">点击话题或时间锁定高亮<button type="button" aria-haspopup="dialog">查看全图 ⤢</button></div>';
+    panel.innerHTML='<div class="ms-scroll"></div><div class="feed-tools ms-footer">点击圆点看详情，点击话题或时间锁定高亮<button type="button" aria-haspopup="dialog">查看全图 ⤢</button></div>';
     const refresh=render(panel.firstElementChild);
     panel.querySelector('.ms-footer button').onclick=()=>{
       chartPreview.setAttribute('aria-label','妈妈宝宝里程碑');
@@ -1378,6 +1446,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     conversionPanel.hidden = true;
     mountConversion(conversionPanel);
     copy.append(conversionPanel);
+
   }
 
   function mountCozieDemo(chapter, copyNumber = 0) {
@@ -1447,8 +1516,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     }
     heading.after(card);
-    if (repeatUse) mountRhythm(card.querySelector('.rhythm'));
-    setupFirstUseTabs(card);
+    const selectFirstUseTab = setupFirstUseTabs(card);
 
     const frame = card.querySelector('iframe');
     const viewport = frame.parentElement;
@@ -1522,6 +1590,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       status.hidden = !text;
     }
     function showAction(action, mode) {
+      // 离开时恢复默认项，保留直接点击其他二级标签进入的选择。
+      if (copyNumber === 0 && activeMode !== mode) {
+        if (activeMode === 'equipment') selectFirstUseTab(card.querySelector('#first-use-assistant-tab'));
+        if (activeMode === 'pumping') selectFirstUseTab(card.querySelector('#first-use-modes-tab'));
+      }
       activeMode = mode;
       for (const topic of topics) {
         const inactive = topic.dataset.topic !== mode;
@@ -1675,66 +1748,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (event.target === chartPreview || event.target === chartPreviewContent || event.target.matches('form, .feed-full:has(.feed-source)')) chartPreview.close();
   });
 
-  function mountRhythm(panel){
-    const stages=[
-      ['第 4–5 次','结束模式先稳定。','相邻两次相同的比例达 81.5%，此后基本维持在 81% 左右。'],
-      ['第 6–10 次','时长分配接近稳定。','三模式时长分配相似度约 80.0%，第 11–20 次升至 81.6%。'],
-      ['约第 20 次后','完整路径进入平台。','第 11–20 次一致率 62.7%，第 21–25 次为 64.6%，第 26–30 次为 63.3%。'],
-      ['第 21–30 次','主导模式更一致。','同一用户相邻两次的主导模式相同率，从第 2–3 次的 74.7% 升至 81.3%，提高约 6.6 个百分点。']
-    ];
-    const rows=[['起始模式',67.3,78.1,true],['结束模式',77.1,81.6,true],['主导模式',74.7,81.3,false],['时长分配',76.4,82.2,false]];
-    const timeline=stages.map(([time,title,body])=>`<div role="button" tabindex="0" aria-pressed="false"><b>${time}</b><span><strong>${title}</strong>${emphasizePercentages(body)}</span></div>`).join('');
-    panel.querySelector('.rh-stages').innerHTML=timeline;
-    function plot(host,full=false){
-      host.innerHTML=`<div class="rh-key"><span>第 2–3 次</span><span>第 21–30 次</span>${full?'':'<button class="rh-zoom" type="button" aria-label="放大查看稳定信号及行为对比">⤢</button>'}</div>
-        ${rows.map(([name,a,b,estimate])=>`<button class="rh-row" type="button" aria-pressed="false" aria-label="${name}，第 2 至 3 次${estimate?'约':''}${a}%，第 21 至 30 次 ${b}%"><b>${name}</b>
-        <span><i style="--bar:${a/90*100}%"><strong>${estimate?'约':''}${a}%</strong></i><i style="--bar:${b/90*100}%"><strong>${b}%</strong></i></span></button>`).join('')}
-        <div class="rh-axis"><span>0%</span><span>23%</span><span>45%</span><span>68%</span><span>90%</span></div>`;
-    }
-    const selections={stages:-1,plot:-1};
-    function bindRhythm(container){
-      function bindGroup(group,selector){
-        const controls=container.querySelectorAll(selector);
-        function paint(index){
-          controls.forEach((el,i)=>{
-            el.classList.toggle('active',i===index);
-            el.classList.toggle('muted',index>=0&&i!==index);
-            el.setAttribute('aria-pressed',String(i===selections[group]));
-          });
-        }
-        const restore=()=>paint(selections[group]);
-        controls.forEach((el,i)=>{
-          el.onpointerenter=e=>{if(selections[group]<0&&e.pointerType==='mouse')paint(i)};
-          el.onpointerleave=el.onblur=restore;
-          el.onfocus=()=>{if(selections[group]<0&&el.matches(':focus-visible'))paint(i)};
-          el.onclick=()=>{selections[group]=selections[group]===i?-1:i;restore()};
-          if(el.tagName!=='BUTTON')el.onkeydown=e=>{
-            if(e.key==='Enter'||e.key===' '){e.preventDefault();el.onclick()}
-          };
-        });
-        restore();
-        return restore;
-      }
-      const stages=bindGroup('stages','.rh-stages>div');
-      const plotRows=bindGroup('plot','.rh-row');
-      return ()=>{stages();plotRows()};
-    }
-    function openPreview() {
-      chartPreviewContent.innerHTML=`<div class="rh-full"><div><h4>从第几次开始有稳定信号？</h4><div class="rh-stages">${timeline}</div></div>
-        <div><h4>哪些行为逐渐固定？</h4>同一批 459 人，第 2–3 次与第 21–30 次对照<div class="rh-plot"></div>
-        <div>起始模式提升约 11 个百分点，结束模式从较早阶段起就比较稳定。</div><small>第 2–3 次的起始、结束模式比例按原图条形长度估算。</small></div></div>`;
-      plot(chartPreviewContent.querySelector('.rh-plot'),true);
-      bindRhythm(chartPreviewContent);
-      chartPreview.addEventListener('close',refresh,{once:true});
-      chartPreview.setAttribute('aria-label','稳定信号与行为对比');
-      chartPreview.showModal();
-      chartPreview.scrollTo(0,0);
-    }
-    plot(panel.querySelector('.rh-plot'));
-    const refresh=bindRhythm(panel);
-    panel.querySelector('.rh-zoom').addEventListener('click', openPreview);
-  }
-
   function mountSimilarity(host, enlarged=false) {
     const labels=['2–3','4–5','6–10','11–20','21–25','26–30'];
     const lines=[
@@ -1873,8 +1886,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (!modes) {
       const linkedTab = tabs.find(tab => location.hash === '#' + tab.getAttribute('aria-controls'));
       if (linkedTab) selectTab(linkedTab);
-      return;
+      return selectTab;
     }
+    // 合并两个页签组后，清除原组各自保留的选中状态。
+    const feedingTab = card.querySelector('.balance-tabs [role="tab"]');
+    if (feedingTab) selectTab(feedingTab);
     const singlePanel = modes.querySelector('[id^="single-mode"]');
     if (singlePanel && location.hash === '#' + singlePanel.id) {
       selectTab(tabs.find(tab => tab.getAttribute('aria-controls') === modes.id));
@@ -1893,6 +1909,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       selectTab(tabs.find(tab => tab.getAttribute('aria-controls') === feedback.id));
       requestAnimationFrame(() => document.getElementById(feedback.getAttribute('aria-labelledby')).scrollIntoView({block: 'center', behavior: 'instant'}));
     }
+    return selectTab;
   }
 
   function mountResearchFeedback(panel) {
