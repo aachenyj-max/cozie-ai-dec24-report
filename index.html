@@ -200,7 +200,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     font: 700 23px/20px var(--sans);
   }
   [data-theme="dark"] .logo { filter: brightness(2.5) saturate(.75); }
-  .tools { gap: 14px; }
   .tabs { padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--control); }
   .tabs a {
     border: 0;
@@ -218,17 +217,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     font-weight: 600;
     box-shadow: var(--shadow);
   }
-  .theme {
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: var(--surface);
-    color: var(--muted);
-    font: 14px/1 "Times New Roman", serif;
-  }
-
   .eyebrow {
     display: flex;
     align-items: center;
@@ -245,6 +233,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .tabs a { display: block; text-decoration: none; }
   .restore-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
   .device-chapter { padding: 63px 0 16px; scroll-margin-top: var(--header-height); }
+  main > .device-chapter:last-child { padding-bottom: max(64px, 50svh - 330px); }
   .device-chapter h2 { margin: 8px 0 0; font-size: 36px; line-height: 1.35; letter-spacing: .2px; }
   .device-chapter .eyebrow::before { width: 22px; height: 2px; }
   .device-chapter h2 + .device-embed { margin-top: 24px; }
@@ -359,15 +348,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .device-embed .device-phone-stage { gap: 20px; padding: 24px 18px 17px; }
   .device-scene-tabs { display: flex; gap: 4px; margin: 12px 0 14px; border-bottom: 1px solid var(--line); }
   .device-scene-tabs button { border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); padding: 10px 12px 13px; font-size: 13px; }
-  .device-scene-tabs button[aria-selected="true"] { color: var(--accent); border-color: currentColor; font-weight: 700; }
+  .device-scene-tabs button[aria-selected="true"]:not(.topic-muted *) { color: var(--accent); border-color: currentColor; font-weight: 700; }
   .first-use-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
   .first-use-tabs button { padding-inline: 4px; text-align: center; }
   .use-topic { margin-top:22px; transform-origin:left top; }
   .use-topic h3 { margin:0; font:700 20px/1.4 var(--sans); transform-origin:left center; }
   .topic-trigger { display:block; width:100%; padding:8px 0; margin:-8px 0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
-  .pairing-example .repeat-copy { align-self:center; }
+  .pairing-example .first-use-copy { align-self:center; }
   .repeat-copy .learning-intro { margin:8px 0 12px; color:var(--muted); font-size:14px; }
-  .repeat-copy .topic-muted .learning-intro { opacity:.36; }
+  .repeat-copy .topic-muted .learning-intro { display:none; }
   .repeat-copy .first-use-tabs { margin:4px 0 12px; }
   .topic-trigger:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   .use-topic.topic-muted > h3:has(.topic-trigger:focus-visible) { opacity:1; }
@@ -391,8 +380,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       100% { clip-path:inset(-40px -8px -6px); translate:0 0; }
     }
   }
-  #device-current .first-use-tabs { margin: 3px 0 12px; }
-  #device-current .first-use-tabs button { line-height: 1.45; padding-block: 8px; text-wrap: balance; }
+  .pairing-example .first-use-tabs { margin: 3px 0 12px; }
+  .pairing-example .first-use-tabs button { line-height: 1.45; padding-block: 8px; text-wrap: balance; }
   .equipment-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .companion-tabs { grid-template-columns: 1fr 1.43fr 1.08fr; }
   #first-use-assistant { min-height: 88px; }
@@ -435,7 +424,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   .ms-detail article{padding:clamp(18px,4vw,30px)}
   .ms-detail button{float:right;margin:-6px -6px 0 0;width:36px;height:36px;border-radius:50%;border:0;background:var(--control);color:var(--ink);font:22px/1 var(--sans);cursor:pointer}
-  .ms-date{font-size:13px;font-weight:600;color:var(--accent)}
+  .ms-date{font-size:13px;font-weight:600;color:var(--muted)}
+  .ms-detail .ms-value{color:var(--accent);font-size:1.3em;font-weight:700;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
   .ms-detail h3{margin:5px 0 18px;color:var(--ink);font:700 23px/1.4 var(--sans)}
   .ms-detail h4{margin:0 0 12px;color:var(--ink);font-size:15px}
   .ms-detail section{border-top:1px solid var(--line);padding-top:16px}
@@ -623,86 +613,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   @media (min-width: 641px) {
     .pairing-controls { position: relative; right: 16px; }
   }
-  @media (min-width: 1041px) {
-    .pairing-controls {
-      align-self: start;
-      /* Center the default 360px panel against the phone and its 41px vertical padding. */
-      margin-top: max(0px, calc((var(--cozie-viewport-height) + 41px - 360px) / 2));
-    }
+  .device-chapter .wrap > .eyebrow,
+  .device-chapter .first-use-copy > .eyebrow,
+  .device-chapter .pairing-mode,
+  .device-chapter .pairing-controls > p { display:none; }
+  .device-chapter .use-topic:first-of-type { margin-top:0; }
+  .device-chapter .pairing-controls { --tile:#f5eff1; padding:0; }
+  [data-theme="dark"] .device-chapter .pairing-controls { --tile:#42353e; }
+  .device-chapter .pairing-controls h4 { color:var(--muted); font-size:12px; font-weight:600; margin:16px 3px 7px; line-height:1.4; }
+  .device-chapter .pairing-progress { display:grid; grid-template-columns:minmax(0,1fr); gap:5px; margin:0; padding:0; list-style:none; }
+  .device-chapter .pairing-progress li { margin:0; }
+  .device-chapter .pairing-command {
+    display:flex; align-items:center; justify-content:center; gap:7px; border:0; width:100%; margin:0;
+    min-height:34px; padding:7px 4px; border-radius:10px; background:var(--tile);
+    color:var(--ink); font:400 13px/1.45 var(--sans); text-align:center;
+    box-shadow:none; transition:background-color .16s,color .16s;
   }
-  .pairing-mode {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 3px;
-    padding: 4px;
-    border-radius: 16px;
-    background: var(--control);
+  .device-chapter .pairing-command:hover { background:color-mix(in srgb,var(--tile),var(--accent) 9%); }
+  .device-chapter .pairing-command[aria-current="location"] { background:#800b2b; color:white; }
+  .device-chapter .pairing-command small { font-size:11px; color:var(--muted); white-space:nowrap; }
+  @media (min-width:1041px) {
+    .device-chapter .pairing-controls { align-self:start; margin-top:max(0px,calc((var(--cozie-viewport-height) + 41px - var(--panel-height,322px))/2)); }
   }
-  .pairing-mode button {
-    min-height: 32px;
-    padding: 4px;
-    border: 0;
-    border-radius: 12px;
-    background: transparent;
-    color: var(--muted);
-    font-size: 14px;
-    white-space: nowrap;
-  }
-  #device-current .pairing-mode { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  #device-current .pairing-mode button { padding-inline: 1px; font-size: clamp(12px,1.08vw,14px); }
-  .pairing-mode button[aria-pressed="true"] {
-    color: var(--ink);
-    background: var(--surface);
-    box-shadow: 0 1px 4px rgb(46 29 35 / 12%);
-    font-weight: 600;
-  }
-  .pairing-controls > p { margin: 10px 0 14px; color: var(--muted); font-size: 13px; }
-  .pairing-controls > h4 { margin: 10px 0 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
-  .pairing-progress { list-style: none; margin: 0; padding: 0; }
-  .pairing-progress li + li { margin-top: 2px; }
-  .pairing-command {
-    display: grid;
-    grid-template-columns: 20px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 10px;
-    width: calc(100% + 18px);
-    margin-inline: -9px;
-    min-height: 39px;
-    padding: 5px 9px;
-    border: 0;
-    border-radius: 13px;
-    background: transparent;
-    color: var(--text);
-    text-align: start;
-    font: inherit;
-    font-size: 14px;
-  }
-  .pairing-command:hover { background: var(--control); }
-  .pairing-controls button:disabled { cursor: wait; opacity: .55; }
-  .pairing-command[aria-current="location"] {
-    background: var(--surface);
-    color: var(--ink);
-    font-weight: 600;
-    box-shadow: 0 0 0 1px rgb(55 30 39 / 5%), 0 4px 16px rgb(55 30 39 / 12%);
-  }
-  [data-theme="dark"] .pairing-command[aria-current="location"] { background: var(--control); box-shadow: 0 0 0 1px var(--line), 0 4px 14px #0003; }
-  .pairing-command small { color: var(--muted); font-size: 12px; white-space: nowrap; }
-  .pairing-command::before {
-    content: ""; width: 20px; height: 27px; border-radius: 6px; background: var(--cozie-swatch);
-    outline: 1px solid color-mix(in oklch, var(--cozie-swatch) 74%, #241421);
-    outline-offset: 1px;
-  }
-  .pairing-command[data-cozie-action="device"] { --cozie-swatch: #cfdccb; }
-  .pairing-command:is([data-cozie-action="welcome"], [data-cozie-action="warning"]) { --cozie-swatch: #ffc0cc; }
-  .pairing-command:is([data-cozie-action="pairing"], [data-cozie-action="overview"]) { --cozie-swatch: #ddd3ea; }
-  .pairing-command:is([data-cozie-action="practice"], [data-cozie-action="workflow"]) { --cozie-swatch: #9fbfff; }
-  .pairing-command[data-cozie-action="report"] { --cozie-swatch: #cbf2ed; }
-  .pairing-command[data-cozie-action="manual"] { --cozie-swatch: #ffdbac; }
-  .pairing-command[data-cozie-action="device-pump"] { --cozie-swatch: #ddd3ea; }
-  .pairing-command[data-cozie-action="device-connect"] { --cozie-swatch: #9fbfff; }
-  .pairing-command:is([data-cozie-action="widget-connect"],[data-cozie-action="learning"]) { --cozie-swatch: #ffc0cc; }
-  .pairing-command[data-cozie-action="learned"] { --cozie-swatch: #ddd3ea; }
-  .pairing-command[data-cozie-action="widget"] { --cozie-swatch: #f9efd8; }
+  .pairing-controls button:disabled { cursor:wait; opacity:.55; }
+  #device-current-copy-2 .pairing-controls { align-self:center; margin-top:0; }
+  #device-current-copy-2 .pairing-progress { gap:4px; }
+  #device-current-copy-2 .pairing-command { min-height:32px; padding-block:6px; }
+  #device-current-copy-2 .pairing-progress li.group-start { margin-top:6px; }
+  #device-current-copy-2 .pairing-controls h4 { margin-top:10px; }
+  .pairing-example .first-use-copy > h3 { margin-top:0; }
   @media (min-width:641px) and (max-width:1040px) {
     #first-use-qr-card { left:auto; right:0; }
   }
@@ -715,10 +654,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   @media (max-width: 760px) {
     .wrap { width: calc(100% - 32px); }
-    .tools { gap: 8px; }
     .logo { width: 103px; }
     .tabs a { padding-inline: 9px; }
-    .theme { width: 30px; height: 30px; }
     .device-chapter { padding-top: 42px; }
     .device-chapter h2 { font-size: 29px; }
     .device-embed-copy { padding: 16px 12px; }
@@ -742,7 +679,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .tabs { min-width: 0; overflow-x: auto; scrollbar-width: none; }
     .tabs a { padding-inline: 6px; }
     .tabs a:focus-visible { outline-offset: -2px; }
-    .theme { flex: 0 0 30px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -759,7 +695,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <a href="#device-current-copy-1">用户多次使用</a>
         <a href="#device-current-copy-2">供需平衡</a>
       </nav>
-      <button class="theme" type="button" aria-label="切换到深色模式" title="切换到深色模式" aria-pressed="false">☾</button>
     </div>
   </div>
 </header>
@@ -879,9 +814,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <button type="button" data-cozie-mode="pumping" data-cozie-action="practice" aria-pressed="false" disabled>首次吸乳</button>
       </div>
       <p>Air 1 Pro 设备演示</p>
-      <h4>操作</h4>
       <button type="button" class="pairing-command is-reset" data-cozie-action="device">重置演示 <small aria-hidden="true">回到Sign in页</small></button>
-      <h4>演示入口</h4>
+      <h4>触发器</h4>
       <ol class="pairing-progress" data-cozie-entries="activation" aria-label="智能激活演示入口">
         <li><button type="button" class="pairing-command" data-cozie-action="welcome" aria-controls="first-use-qr-card" aria-expanded="false" disabled>扫码下载</button></li>
         <li><button type="button" class="pairing-command" data-cozie-action="pairing" disabled>Onboarding</button></li>
@@ -900,18 +834,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </article>
 </template>
 <script>
-  const themeButton = document.querySelector('.theme');
-  themeButton.addEventListener('click', () => {
-    const root = document.documentElement;
-    const dark = root.dataset.theme !== 'dark';
-    const label = dark ? '切换到浅色模式' : '切换到深色模式';
-    root.dataset.theme = dark ? 'dark' : 'light';
-    themeButton.setAttribute('aria-pressed', String(dark));
-    themeButton.setAttribute('aria-label', label);
-    themeButton.title = label;
-    themeButton.textContent = dark ? '☀' : '☾';
-  });
-
   function emphasizePercentages(text) {
     return text.replace(/\d+(?:\.\d+)?[%％]/g, '<strong class="first-use-number">$&</strong>');
   }
@@ -928,7 +850,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const refs=[['生长曲线','男婴生长曲线_2720x3520.png'],['排泄检查表','母乳喂养婴儿排泄检查表_2880x3024.png']];
     const esc=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;');
     function formatFeedingLine(line) {
-      return emphasizePercentages(esc(line)).replace(/\d+\s*片/g, '<strong class="first-use-number">$&</strong>');
+      return emphasizePercentages(esc(line)).replace(/>?\d+\s*(?:片|小时|天|周)/g, '<strong class="first-use-number">$&</strong>');
     }
     const heading=i=>bands[Math.floor(i/2)]+' · '+phases[i][0];
     const bandHTML=bands.map(label=>`<div class="feed-band">${label}</div>`).join('');
@@ -940,7 +862,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     panel.innerHTML=`<div class="feed-view"><div class="feed-grid" role="group" aria-label="选择喂养阶段">${bandHTML}
       ${phases.map(([label],i)=>`<button type="button" class="feed-period" aria-label="${esc(heading(i))}"><span>${esc(['1–2日','3–4日','5日–6周','6周–<6月','6–24月'][i])}</span><i></i></button>`).join('')}</div>
       <div class="feed-info" aria-live="polite"></div>
-      <div class="feed-tools">数据标准${refs.map(([label],i)=>`<button type="button" data-ref="${i}">${label} ↗</button>`).join('')}<button type="button" class="feed-all">查看全图 ⤢</button></div></div>`;
+      <div class="feed-tools">${refs.map(([label],i)=>`<button type="button" data-ref="${i}">${label} ↗</button>`).join('')}<button type="button" class="feed-all">查看全图 ⤢</button></div></div>`;
     const info=panel.querySelector('.feed-info');
     // 从当前可见高度过渡到新内容的自然高度，快速切换时沿用动画中的位置。
     info.innerHTML=indicators.map((label,row)=>
@@ -966,7 +888,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       controls.forEach((el,n)=>{
         const i=n%5;
         el.dataset.index=i;
-        el.onpointerenter=e=>{if(e.pointerType==='mouse'&&pinned<0)previewStage(i)};
         el.onclick=()=>{pinned=pinned===i?-1:i;previewStage(pinned)};
         el.onkeydown=e=>{
           if(el.tagName!=='BUTTON'&&['Enter',' '].includes(e.key)){e.preventDefault();el.onclick();return}
@@ -975,7 +896,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           e.preventDefault();controls[n-i+next].focus();previewStage(pinned=next);
         };
       });
-      container.onpointerleave=()=>previewStage(pinned);
       previewStage(pinned);
     }
     function show(index){
@@ -1136,8 +1056,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       controls.forEach(el=>{
         const id=el.dataset.node;
-        el.onpointerenter=e=>{if(!selected&&e.pointerType==='mouse')paint(id)};
-        el.onpointerleave=()=>paint(selected);
         el.onclick=()=>{selected=selected===id?'':id;paint(selected)};
         el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.onclick()}};
       });
@@ -1146,7 +1064,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return ()=>paint(selected);
     }
     panel.classList.add('balance-map');
-    panel.innerHTML='<div class="feed-view"><div class="balance-inline"></div><div class="feed-tools">点击节点锁定关联路径<button type="button" aria-haspopup="dialog">查看全图 ⤢</button></div></div>';
+    panel.innerHTML='<div class="feed-view"><div class="balance-inline"></div><div class="feed-tools"><button type="button" aria-haspopup="dialog">查看全图 ⤢</button></div></div>';
     const refresh=draw(panel.querySelector('.balance-inline'));
     panel.querySelector('button').onclick=()=>{
       chartPreview.setAttribute('aria-label','供需平衡评估方法');
@@ -1229,6 +1147,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     detail.addEventListener('click',event=>{if(event.target===detail) dismiss(event)});
     detail.addEventListener('cancel',dismiss);
     detail.addEventListener('submit',dismiss);
+    function highlightMilestoneData(text){
+      const value=/出生当天|第一颗|(?:第\s*)?≤?−?\d+(?:[–-]\d+)?\s*(?:个月|小时|天|周|次|片|%|°C)/g;
+      return text.replaceAll('&','&amp;').replaceAll('<','&lt;').replace(value,'<strong class="ms-value">$&</strong>');
+    }
     function openDetail(point){
       const row=Number(point.dataset.row),col=Number(point.dataset.col);
       origin=point.querySelector('i');
@@ -1236,10 +1158,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const sections=detailsByTopic[row].filter((_,i)=>row!==2 || col===2 || i===(col===3?1:0));
       detail.innerHTML=`<article>
         <form method="dialog"><button aria-label="关闭详情" autofocus>×</button></form>
-        <div class="ms-date">科普推荐时间 · ${ages[col]}</div>
+        <div class="ms-date">科普推荐时间 · ${highlightMilestoneData(ages[col])}</div>
         <h3 id="ms-detail-title">${topics[row][1]}</h3>
-        ${sections.map(([period,groups])=>`<section><h4>${period}</h4>
-          ${Object.entries(groups).map(([label,lines])=>`<div class="ms-lines"><b>${label}</b><ul>${lines.map(line=>'<li>'+line.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</li>').join('')}</ul></div>`).join('')}
+        ${sections.map(([period,groups])=>`<section><h4>${highlightMilestoneData(period)}</h4>
+          ${Object.entries(groups).map(([label,lines])=>`<div class="ms-lines"><b>${label}</b><ul>${lines.map(line=>'<li>'+highlightMilestoneData(line)+'</li>').join('')}</ul></div>`).join('')}
         </section>`).join('')}
         </article>`;
       detail.showModal();
@@ -1291,7 +1213,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       paint(pinned);
       return ()=>paint(pinned);
     }
-    panel.innerHTML='<div class="ms-scroll"></div><div class="feed-tools ms-footer">点击圆点看详情，点击话题或时间锁定高亮<button type="button" aria-haspopup="dialog">查看全图 ⤢</button></div>';
+    panel.innerHTML='<div class="ms-scroll"></div><div class="feed-tools ms-footer"><button type="button" aria-haspopup="dialog">查看全图 ⤢</button></div>';
     const refresh=render(panel.firstElementChild);
     panel.querySelector('.ms-footer button').onclick=()=>{
       chartPreview.setAttribute('aria-label','妈妈宝宝里程碑');
@@ -1380,7 +1302,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       paint(locked);
       return ()=>paint(locked);
     }
-    panel.innerHTML='<div class="conversion-inline"></div><div class="feed-tools conversion-foot">点击阶段或指标锁定高亮<button type="button" aria-haspopup="dialog">查看全图 ⤢</button></div>';
+    panel.innerHTML='<div class="conversion-inline"></div><div class="feed-tools conversion-foot"><button type="button" aria-haspopup="dialog">查看全图 ⤢</button></div>';
     const refresh=draw(panel.firstElementChild,true);
     panel.querySelector('button').onclick=()=>{
       chartPreview.setAttribute('aria-label','主动服务转化模型');
@@ -1451,6 +1373,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   function mountCozieDemo(chapter, copyNumber = 0) {
     const repeatUse = copyNumber === 1;
+    const balance = copyNumber === 2;
     const heading = chapter.querySelector('h2');
     if (repeatUse) heading.textContent = '多次使用';
 
@@ -1478,6 +1401,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     card.prepend(copy);
     copy.querySelector('.first-use-activation').append(document.getElementById('cozie-qr-card-template').content.cloneNode(true));
+    function setShortcuts(list, shortcuts) {
+      list.replaceChildren(...shortcuts.map(([action, label, start]) => {
+        const item = document.createElement('li');
+        if (start) item.className = 'group-start';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'pairing-command';
+        button.dataset.cozieAction = action;
+        button.disabled = true;
+        button.textContent = label;
+        item.append(button);
+        return item;
+      }));
+    }
+    if (balance) {
+      const list = card.querySelector('[data-cozie-entries="activation"]');
+      list.setAttribute('aria-label','供需平衡触发器');
+      card.querySelector('[data-cozie-entries="pumping"]').remove();
+      setShortcuts(list, [
+        ['insight','固定入口-首页 - AI Insight'], ['cards','固定入口-首页 - 卡片系统'],
+        ['reminder','逻辑入口-首页小工具提醒',true], ['tools','逻辑入口-小工具页'], ['settlement','逻辑入口-吸乳结算页'],
+        ['week','Milestone 区-首周',true], ['month','Milestone 区-1个月'],
+        ['few','喂养任务区-数据不足',true], ['entry','喂养任务区-录入异常'],
+        ['unusual','喂养任务区-数据异常'], ['daily','喂养任务区-日报生成'],
+        ['milk-empty','妈妈泌乳区-数据不足',true], ['milk','妈妈泌乳区-正常洞察'],
+        ['growth-empty','宝宝成长区-数据不足',true], ['growth','宝宝成长区-正常洞察']
+      ]);
+    }
     if (repeatUse) {
       card.querySelector('[data-cozie-mode="activation"]').textContent = '吸奶器快控';
       card.querySelector('[data-cozie-mode="pumping"]').textContent = '个性化学习';
@@ -1486,21 +1437,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const controlEntries = card.querySelector('[data-cozie-entries="pumping"]');
       settlementEntries.setAttribute('aria-label', '吸奶器快控演示入口');
       controlEntries.setAttribute('aria-label', '个性化学习演示入口');
-      function setShortcuts(list, shortcuts) {
-        list.replaceChildren(...shortcuts.map(([action, label]) => {
-          const item = document.createElement('li');
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'pairing-command';
-          button.dataset.cozieAction = action;
-          button.disabled = true;
-          button.textContent = label;
-          item.append(button);
-          return item;
-        }));
-      }
       setShortcuts(settlementEntries, [
         ['widget', 'Widget启停'], ['widget-connect', 'Widget连接'],
+        ['home-pump', '首页启动'],
         ['device-pump', 'Device页启停'], ['device-connect', 'Device页重连']
       ]);
       setShortcuts(controlEntries, [
@@ -1578,6 +1517,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (copyNumber === 0) frameURL.searchParams.set('flow', 'first-use');
     if (repeatUse) frameURL.searchParams.set('flow', 'repeat');
     if (copyNumber) frameURL.hash = 'device';
+    if (balance) frameURL.searchParams.set('flow','balance');
     let instance = 0;
     let requestId = 0;
     let activeMode = 'activation';
@@ -1602,7 +1542,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         topic.querySelector('.topic-trigger').setAttribute('aria-expanded', String(!inactive));
         topic.querySelector('.topic-body').inert = inactive;
       }
-      if (!repeatUse) resetHint.textContent = mode === 'activation' ? '回到Sign in页' : '回到Device页';
+      if (balance) resetHint.textContent = '回到首页';
+      else if (!repeatUse) resetHint.textContent = mode === 'activation' ? '回到Sign in页' : '回到Device页';
       for (const button of modeButtons) {
         const selected = button.dataset.cozieMode === mode;
         button.setAttribute('aria-pressed', String(selected));
@@ -1665,6 +1606,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     for (const button of actions) {
       const action = button.dataset.cozieAction;
       button.addEventListener('click', () => {
+        if (balance && button === resetEntry) return reset();
         if (repeatUse && button === resetEntry) return reset('device', activeMode);
         if (button === resetEntry) {
           qrCard.hidden = true;
@@ -1678,15 +1620,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         } else if (button === resetEntry && !repeatUse && activeMode !== 'activation') reset('device', activeMode);
         else if (button === resetEntry) reset('sign-in');
         else if (action === 'device') reset();
-        else if (action === 'overview') reset(action, activeMode);
+        else if (action === 'overview') reset(action, 'pumping');
         else {
           showStatus('');
-          requestedMode = button.dataset.cozieMode || activeMode;
+          requestedMode = button.dataset.cozieMode || button.closest('[data-cozie-entries]')?.dataset.cozieEntries || activeMode;
           send({type: 'cozie-report-trigger', action, mode: requestedMode, requestId: ++requestId});
         }
       });
     }
     if (copyNumber) {
+      if (repeatUse) showAction('device', activeMode);
       const observer = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
@@ -1852,7 +1795,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const tabs = Array.from(card.querySelectorAll('.first-use-tabs [role="tab"]'));
     const feedback = card.querySelector('.first-use-feedback');
 
+    let resizeMotion, enterMotion;
     function selectTab(activeTab) {
+      const topic = activeTab.closest('.use-topic');
+      const group = activeTab.parentElement;
+      const push = !topic?.classList.contains('topic-muted') &&
+        activeTab.getAttribute('aria-selected') !== 'true' &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const content = topic?.querySelector('.topic-content');
+      const previous = group.querySelector('[aria-selected="true"]');
+      const fromHeight = push && (content ?? document.getElementById(previous?.getAttribute('aria-controls')))?.offsetHeight;
+      if (push) {
+        resizeMotion?.cancel();
+        enterMotion?.cancel();
+      }
       for (const tab of activeTab.parentElement.querySelectorAll('[role="tab"]')) {
         const selected = tab === activeTab;
         tab.setAttribute('aria-selected', String(selected));
@@ -1861,6 +1817,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       if (feedback?.hasAttribute('data-research-feedback') && !feedback.hidden && !feedback.firstElementChild) {
         mountResearchFeedback(feedback);
+      }
+      if (push && fromHeight) {
+        const panel = document.getElementById(activeTab.getAttribute('aria-controls'));
+        const container = content ?? panel;
+        const toHeight = container.offsetHeight;
+        const timing = {duration:380, easing:'cubic-bezier(.22,.72,.24,1)'};
+        // 切到较短的正文时，抵消整栏居中引起的下移。
+        const rise = 24 + (topic ? Math.max(0, fromHeight - toHeight) / 2 : 0);
+        resizeMotion = container.animate([
+          {height:fromHeight+'px', overflow:'clip'},
+          {height:toHeight+'px', overflow:'clip'}
+        ], timing);
+        // 评估图已有分组上移动效，只过渡高度。
+        if (panel.classList.contains('balance-map')) return;
+        enterMotion = panel.animate([
+          {transform:`translateY(${rise}px)`, opacity:0},
+          {transform:'translateY(0)', opacity:1}
+        ], timing);
       }
     }
 
@@ -2005,7 +1979,7 @@ button.on,button.on *{color:var(--surface)}
         if(menu.contains(root.activeElement))menu.children[pos].focus({preventScroll:true});
       }
     });
-    const data=[{"title": "整体", "n": 10, "people": ["Sophia", "Heather", "Kindra", "Brittany", "Lisa", "Catherine", "Cassie", "Josh-Om", "Christie", "Samantha"], "q": "有分步引导，用起来也很简单。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#M0rCd3Bfnoto6gxl6cuciNHin9e", "who": "Heather", "info": ["好不好懂、好不好用、有没有卡顿", [["Kindra、Heather", "都说好上手，比现在的方式好用。"], ["Cassie", "自称科技苦手，也觉得好懂。"]], "无人指出具体卡点"], "tags": "", "short": "整体"}, {"title": "吸奶前须知", "n": 4, "people": ["Sophia", "Abigail", "Heather", "Christie"], "q": "用文字加图片一步一步带你走。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#Ic2VdHi44oKmzpx9kNic8zIVnic", "who": "Sophia", "info": ["Before Start 6 步", [["", "吸奶前后都有分步图文引导，得到了妈妈们的认可。"], ["Abigail", "特别提到了清洁说明。"]], ""], "tags": "通气孔|电机清洁|隔膜与喇叭罩|取下吸奶器与电机|倒奶", "short": "吸奶前须知"}, {"title": "佩戴检查", "n": 1, "people": ["Samantha"], "q": "我很喜欢它帮你把吸奶器正确戴好。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#Cb1pdvd3ooWeR0xDZTJcPUhKn4g", "who": "Samantha", "info": ["Fit Check", [["Samantha", "「帮你把吸奶器戴对」对新手很有用。"]], "没接吸奶器体验不到，下一轮实测重点看"], "tags": "", "short": "佩戴检查"}, {"title": "找档与舒适度询问", "n": 6, "people": ["Christie", "Samantha", "Catherine", "Precious", "Heather"], "q": "我很喜欢调档时它会问你感觉如何！", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#XrKWdfcBWo7vWPxRxu0ckQ1enZb", "who": "Precious", "info": ["加一档、不舒服退一档", [["Christie", "不只新手需要，二胎妈妈也会忘了正常该是什么感觉。"]], "Heather：最好能马上连到泌乳顾问（LC）"], "tags": "How does it feel|Too strong|Pause & check", "short": "找档与舒适度询问"}, {"title": "吸乳控制", "n": 5, "people": ["Samantha", "Lisa", "Abigail", "Sophia", "Christie"], "q": "不用低头看衣服里面去调吸奶器，而且两边可以设不同档位。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#Bzcbdv7M6ovSlpxjdDGcWUwbn5f", "who": "Lisa", "info": ["左右分开调或 Both 一起调，在 App 上操作", [], ""], "tags": "", "short": "吸乳控制"}, {"title": "奶阵识别与 Auto Match 自动切换", "n": 5, "people": ["Sophia", "Kara", "Cassie", "Christie", "Heather"], "q": "我很喜欢奶阵开始时会自动切换，也喜欢它显示奶阵是什么时候发生的。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#RPTcdRBqWo1E9IxkumAcyj9CnSf", "who": "Kara", "info": ["Let-down detected → Expression", [["Sophia", "这是「最大亮点」，开车、夜里看不到吸奶器时最有用。"]], "Heather：检测到约 20ml 自动切到 Expression；Christie 问「奶阵是设备自己测的吗？」"], "tags": "", "short": "奶阵识别与自动切换"}, {"title": "满杯停止与快满提醒", "n": 4, "people": ["Cassie", "Sophia", "Heather", "Samantha"], "q": "我半夜有好几次差点溢出，但都及时发现，倒掉后再把时间吸完。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#RjLrdrzoQosI8ExAs1TcZicJn5f", "who": "Sophia", "info": ["One bowl is full. Pumping has finished.", [["Cassie", "注意到 demo 现在是满了才停，很喜欢这个功能。"]], "<strong>快满之前先提醒，防溢出</strong>（Sophia：最大的恐惧，夜里 75% 会坐着睡着）；提醒用和「完成」不同的振动＋手机通知，不要声音（Sophia、Heather、Samantha）；Sophia 问没手机时吸奶器本身能不能启动"], "tags": "", "short": "满杯停止与快满提醒"}, {"title": "结束、记录奶量与个性化学习", "n": 4, "people": ["Sophia", "Josh-Om", "Christie", "Kara"], "q": "这样我就知道准确吸了多少。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#N4gtdklKtoRjD3xJTnpc1NURnnc", "who": "Josh-Om", "info": ["Log Pumping Amount、Results、Smart Program", [["", "能记录奶量、看到奶阵时间，还会学习使用习惯。"], ["Sophia", "不用在几个 App 之间切换。"]], ""], "tags": "", "short": "结束与记录"}, {"title": "韵律方案", "n": 2, "people": ["Sophia", "Samantha"], "q": "我觉得从 eufy 换到 Momcozy 后，我唯一怀念的是全自动 Power Pumping 里的定时暂停。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#WASqdmyD0oSU4NxYHF9cpMJQnQf", "who": "Samantha", "info": ["Program：Cozy Flow、Milk Boost、Power Pumping", [["Sophia", "Sophia 会按当天状态换模式。"]], "Samantha：全自动 Power Pumping 要有定时暂停（eufy 有）"], "tags": "", "short": "韵律方案"}, {"title": "Widget", "n": 3, "people": ["Sophia", "Brittany", "Heather"], "q": "上班吸奶会方便非常多！", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#FIFZdP7gooBFlQxTEEScgmpGnrf", "who": "Brittany", "info": ["不开 App 就能开始、暂停、查看", [["Sophia", "这是她最喜欢的部分。"]], ""], "tags": "", "short": "Widget"}],avatars={"Sophia": "--x: -7.42px; --y: -8.01px", "Heather": "--x: -58.08px; --y: -8.20px", "Kindra": "--x: -109.00px; --y: -7.74px", "Brittany": "--x: -160.26px; --y: -8.27px", "Lisa": "--x: -210.66px; --y: -8.14px", "Catherine": "--x: -7.35px; --y: -56.17px", "Cassie": "--x: -58.01px; --y: -56.24px", "Josh-Om": "--x: -108.81px; --y: -56.44px", "Christie": "--x: -159.80px; --y: -56.44px", "Samantha": "--x: -210.59px; --y: -56.37px", "Abigail": "--x: -6.92px; --y: -7.31px; --avatar-sheet: var(--portraits-more); --avatar-width: 168.93px", "Precious": "--x: -63.27px; --y: -7.31px; --avatar-sheet: var(--portraits-more); --avatar-width: 168.93px", "Kara": "--x: -119.70px; --y: -7.39px; --avatar-sheet: var(--portraits-more); --avatar-width: 168.93px"};
+    const data=[{"title": "整体", "n": 10, "people": ["Sophia", "Heather", "Kindra", "Brittany", "Lisa", "Catherine", "Cassie", "Josh-Om", "Christie", "Samantha"], "q": "有分步引导，用起来也很简单。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#M0rCd3Bfnoto6gxl6cuciNHin9e", "who": "Heather", "info": ["好不好懂、好不好用、有没有卡顿", [["Kindra、Heather", "都说好上手，比现在的方式好用。"], ["Cassie", "自称科技苦手，也觉得好懂。"]], "无人指出具体卡点"], "tags": "", "short": "整体"}, {"title": "吸奶前须知", "n": 4, "people": ["Sophia", "Abigail", "Heather", "Christie"], "q": "用文字加图片一步一步带你走。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#Ic2VdHi44oKmzpx9kNic8zIVnic", "who": "Sophia", "info": ["Before Start 6 步", [["", "吸奶前后都有分步图文引导，得到了妈妈们的认可。"], ["Abigail", "特别提到了清洁说明。"]], ""], "tags": "通气孔|电机清洁|隔膜与喇叭罩|取下吸奶器与电机|倒奶", "short": "吸奶前须知"}, {"title": "佩戴检查", "n": 1, "people": ["Samantha"], "info": ["Fit Check", [["Samantha", "「帮你把吸奶器戴对」对新手很有用。"]], "没接吸奶器体验不到，下一轮实测重点看"], "tags": "", "short": "佩戴检查"}, {"title": "找档与舒适度询问", "n": 6, "people": ["Christie", "Samantha", "Catherine", "Precious", "Heather"], "q": "我很喜欢调档时它会问你感觉如何！", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#XrKWdfcBWo7vWPxRxu0ckQ1enZb", "who": "Precious", "info": ["加一档、不舒服退一档", [["Christie", "不只新手需要，二胎妈妈也会忘了正常该是什么感觉。"]], "Heather：最好能马上连到泌乳顾问（LC）"], "tags": "How does it feel|Too strong|Pause & check", "short": "找档与舒适度询问"}, {"title": "吸乳控制", "n": 5, "people": ["Samantha", "Lisa", "Abigail", "Sophia", "Christie"], "q": "不用低头看衣服里面去调吸奶器，而且两边可以设不同档位。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#Bzcbdv7M6ovSlpxjdDGcWUwbn5f", "who": "Lisa", "info": ["左右分开调或 Both 一起调，在 App 上操作", [], ""], "tags": "", "short": "吸乳控制"}, {"title": "奶阵识别与 Auto Match 自动切换", "n": 5, "people": ["Sophia", "Kara", "Cassie", "Christie", "Heather"], "q": "我很喜欢奶阵开始时会自动切换，也喜欢它显示奶阵是什么时候发生的。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#RPTcdRBqWo1E9IxkumAcyj9CnSf", "who": "Kara", "info": ["Let-down detected → Expression", [["Sophia", "这是「最大亮点」，开车、夜里看不到吸奶器时最有用。"]], "Heather：检测到约 20ml 自动切到 Expression；Christie 问「奶阵是设备自己测的吗？」"], "tags": "", "short": "奶阵识别与自动切换"}, {"title": "满杯停止与快满提醒", "n": 4, "people": ["Cassie", "Sophia", "Heather", "Samantha"], "q": "有没有办法在装到某个程度时提醒你，确保不会溢出？这是我最大的恐惧，尤其是晚上或开会时，一分心就溢出来。<br>……我晚上吸奶时 75% 的时候会坐着睡着，我每晚都怕今晚就是没及时发现、溢出来的那一晚。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#RjLrdrzoQosI8ExAs1TcZicJn5f", "who": "Sophia", "info": ["One bowl is full. Pumping has finished.", [["Cassie", "注意到 demo 现在是满了才停，很喜欢这个功能。"]], "<strong>快满之前先提醒，防溢出</strong>；提醒用和「完成」不同的振动＋手机通知，不要声音（Sophia、Heather、Samantha）；Sophia 问没手机时吸奶器本身能不能启动"], "tags": "", "short": "满杯停止与快满提醒"}, {"title": "结束、记录奶量与个性化学习", "n": 4, "people": ["Sophia", "Josh-Om", "Christie", "Kara"], "q": "这样我就知道准确吸了多少。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#N4gtdklKtoRjD3xJTnpc1NURnnc", "who": "Josh-Om", "info": ["Log Pumping Amount、Results、Smart Program", [["", "能记录奶量、看到奶阵时间，还会学习使用习惯。"], ["Sophia", "不用在几个 App 之间切换。"]], ""], "tags": "", "short": "结束与记录"}, {"title": "韵律方案", "n": 2, "people": ["Sophia", "Samantha"], "q": "eufy 和 Momcozy 我都有使用，希望 Momcozy 的全自动 Power Pumping 也有定时暂停这个功能。", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#WASqdmyD0oSU4NxYHF9cpMJQnQf", "who": "Samantha", "info": ["Program：Cozy Flow、Milk Boost、Power Pumping", [["Sophia", "会按当天状态换模式。"]], "Samantha：全自动 Power Pumping 要有定时暂停（eufy 有）"], "tags": "", "short": "韵律方案"}, {"title": "Widget", "n": 3, "people": ["Sophia", "Brittany", "Heather"], "q": "上班吸奶会方便非常多！", "url": "https://momcozy-in.feishu.cn/docx/DeRPdiA8ioytlKx3hSycbSAHnhh#FIFZdP7gooBFlQxTEEScgmpGnrf", "who": "Brittany", "info": ["不开 App 就能开始、暂停、查看", [["Sophia", "这是她最喜欢的部分。"]], ""], "tags": "", "short": "Widget"}],avatars={"Sophia": "--x: -7.42px; --y: -8.01px", "Heather": "--x: -58.08px; --y: -8.20px", "Kindra": "--x: -109.00px; --y: -7.74px", "Brittany": "--x: -160.26px; --y: -8.27px", "Lisa": "--x: -210.66px; --y: -8.14px", "Catherine": "--x: -7.35px; --y: -56.17px", "Cassie": "--x: -58.01px; --y: -56.24px", "Josh-Om": "--x: -108.81px; --y: -56.44px", "Christie": "--x: -159.80px; --y: -56.44px", "Samantha": "--x: -210.59px; --y: -56.37px", "Abigail": "--x: -6.92px; --y: -7.31px; --avatar-sheet: var(--portraits-more); --avatar-width: 168.93px", "Precious": "--x: -63.27px; --y: -7.31px; --avatar-sheet: var(--portraits-more); --avatar-width: 168.93px", "Kara": "--x: -119.70px; --y: -7.39px; --avatar-sheet: var(--portraits-more); --avatar-width: 168.93px"};
 
 const num=i=>String(i+1).padStart(2,'0'),face=name=>'<i style="'+avatars[name]+'"></i>',menu=root.querySelector('aside');
 function summary([name,copy]){
@@ -2017,7 +1991,7 @@ data.sort((a,b)=>b.n-a.n);
 data.forEach(({title,short,n,people,q,url,who,info:[head,notes,issue],tags},i)=>{
 menu.insertAdjacentHTML('beforeend',`<button><b>${num(i)}</b><span>${short}</span><small>${n}/${totalRespondents}</small></button>`)
 cards.insertAdjacentHTML('beforeend',`<article hidden><div class="row"><div class="kicker"><b>${num(i)}</b>${title}</div><div class="stat"><b>${n}</b> / ${totalRespondents} 位提到</div></div><h2>${head}</h2>${tags?'<div class="tags">'+tags.split('|').map(t=>'<span>'+t+'</span>').join('')+'</div>':''}
-<div class="voices"><figure>${face(who)}<div><figcaption>${who}<a target="_blank" rel="noopener" href="${url}">访谈原文 ↗</a></figcaption><blockquote>${q}</blockquote></div></figure>
+<div class="voices">${q ? `<figure>${face(who)}<div><figcaption>${who}<a target="_blank" rel="noopener" href="${url}">访谈原文 ↗</a></figcaption><blockquote>${q}</blockquote></div></figure>` : ''}
 ${notes.map(summary).join("")}</div>${issue?'<h3 class="issue">新需求 / 问题</h3><p>'+issue+'</p>':''}
 <footer><small>提到这一点的妈妈${people.length!==n?'（原表统计 6 位，列名 5 位）':''}</small><div class="people">${people.map(x=>'<div class="person">'+face(x)+x+'</div>').join('')}</div></footer></article>`)
 menu.children[i].onclick=()=>show(i)
