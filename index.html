@@ -355,6 +355,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .use-topic h3 { margin:0; font:700 20px/1.4 var(--sans); transform-origin:left center; }
   .topic-trigger { display:block; width:100%; padding:8px 0; margin:-8px 0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
   .pairing-example .first-use-copy { align-self:center; }
+  .voc-hypothesis {
+    display:flex; align-items:center; gap:12px; margin:16px 0 8px; padding:14px;
+    border:1px solid color-mix(in srgb,var(--accent) 25%,var(--surface)); border-radius:12px;
+    background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface));
+    color:var(--ink); font:600 14px/1.6 var(--sans);
+  }
+  .voc-hypothesis b { display:flex; align-items:center; gap:5px; color:var(--accent); white-space:nowrap; padding-right:12px; border-right:1px solid color-mix(in srgb,var(--accent) 25%,transparent); }
+  @media(max-width:480px) { .voc-hypothesis { flex-direction:column; align-items:start; gap:4px } .voc-hypothesis b { border:0 } }
   .trait-intro { padding-inline-start:1em; }
   .trait-intro::before { content:"•"; display:inline-block; width:1em; margin-inline-start:-1em; }
   .trait-summary tbody tr { cursor:pointer; }
@@ -553,6 +561,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .balance-svg g.lit:not([data-node]){stroke:#a5234c;stroke-width:2.5}
   .balance-map .feed-tools{margin-top:8px}
   .rhythm-flow{margin:14px 0 6px;font-family:var(--sans)}
+  .first-use-copy .similarity{margin-inline-start:-1.35em;width:auto}
+  @media(min-width:1041px){
+    .first-use-copy .rhythm-flow{margin-inline:-18px}
+    .first-use-copy .similarity{margin-inline:calc(-1.35em - 18px) -18px}
+  }
   .rhythm-flow svg{display:block;width:100%;height:auto}
   .rhythm-flow.expanded{width:min(1400px,calc(100vw - 48px));min-width:920px;background:var(--surface);border-radius:14px;padding:14px;margin:0}
   .rhythm-flow [data-step]{cursor:pointer;transition:opacity .2s}
@@ -731,7 +744,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .device-chapter .pairing-command[aria-current="location"] { background:#800b2b; color:white; }
   .device-chapter .pairing-command small { font-size:11px; color:var(--muted); white-space:nowrap; }
   @media (min-width:1041px) {
-    .device-chapter .pairing-controls { align-self:start; margin-top:max(0px,calc((var(--cozie-viewport-height) + 41px - var(--panel-height,322px))/2)); }
+    .masthead > .wrap, .device-chapter > .wrap { width:min(1240px,calc(100% - 28px)); }
+    .device-chapter .first-use-copy { padding-inline:24px; }
+    .device-chapter .pairing-controls { right:8px; align-self:start; margin-top:max(0px,calc((var(--cozie-viewport-height) + 41px - var(--panel-height,322px))/2)); }
   }
   .pairing-controls button:disabled { cursor:wait; opacity:.55; }
   #device-current-copy-2 .pairing-controls { align-self:center; margin-top:0; }
@@ -823,22 +838,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
     <div data-topic="equipment" role="tabpanel" id="first-use-assistant" aria-labelledby="first-use-assistant-tab" tabindex="0">
       <ul>
-        <li><strong>4 分钟视频切成 7 步：</strong>Start → 完成页日均 <strong class="first-use-number">87.5%</strong></li>
+        <li><strong>4 分钟视频切成 7 步：</strong>Start → Complete 日均 <strong class="first-use-number">87.5%</strong></li>
         <li><strong>内容不是“点进即走”：</strong>平均总停留约 2&nbsp;m35s，<span style="white-space:nowrap">阅读进度 <strong class="first-use-number">58%</strong></span></li>
       </ul>
     </div>
     <div data-topic="equipment" role="tabpanel" id="first-use-voc" aria-labelledby="first-use-voc-tab" tabindex="0" hidden>
       <ul>
         <li><strong>无法开机／充电异常：</strong><strong class="first-use-number">90.8%</strong> 来自机内进液、污损或腐蚀（108/119）</li>
-        <li>猜想：用户读了，但没有被理解和消化</li>
         <li><a href="https://momcozy-in.feishu.cn/base/StNhbDBEqaBgaVstLhVca4gtnvY?table=tbl3Bms1ew6AaZS7&amp;view=vew4jHF3ZS" target="_blank" rel="noopener">退机跟踪表</a></li>
       </ul>
+      <div class="voc-hypothesis" role="note">
+        <b><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8zM10 20h4m-3 2h2"/></svg>猜想</b>
+        <span>用户读了，但没有被理解和消化</span>
+      </div>
     </div>
     <h3 data-topic="pumping" class="companion-title">吸乳伴侣</h3>
     <div data-topic="pumping" class="device-scene-tabs first-use-tabs companion-tabs" role="tablist" aria-label="吸乳伴侣">
       <button type="button" role="tab" id="first-use-modes-tab" aria-controls="first-use-modes" aria-selected="true">模式调节数据</button>
       <button type="button" role="tab" id="first-use-experiment-tab" aria-controls="first-use-experiment" aria-selected="false" tabindex="-1">实验丨自我探索<br>vs 手把手教学</button>
-      <button type="button" role="tab" id="first-use-feedback-tab" aria-controls="first-use-feedback" aria-selected="false" tabindex="-1">用研<br>家庭使用反馈</button>
+      <button type="button" role="tab" id="first-use-feedback-tab" aria-controls="first-use-feedback" aria-selected="false" tabindex="-1">用研丨<br>家庭使用反馈</button>
     </div>
     <div data-topic="pumping" role="tabpanel" id="first-use-experiment" aria-labelledby="first-use-experiment-tab" tabindex="0" hidden>
       <ul>
@@ -931,16 +949,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <ol class="pairing-progress" data-cozie-entries="activation" aria-label="智能激活演示入口">
         <li><button type="button" class="pairing-command" data-cozie-action="welcome" aria-controls="first-use-qr-card" aria-expanded="false" disabled>扫码下载</button></li>
         <li><button type="button" class="pairing-command" data-cozie-action="pairing" disabled>Onboarding</button></li>
-        <li><button type="button" class="pairing-command" data-cozie-action="practice" disabled>自动搜索+配网</button></li>
-        <li><button type="button" class="pairing-command" data-cozie-action="manual" disabled>开机引导</button></li>
-        <li><button type="button" class="pairing-command" data-cozie-action="report" disabled>专属设备助手</button></li>
+        <li><button type="button" class="pairing-command" data-cozie-action="practice" disabled>自动连接</button></li>
       </ol>
-      <ol class="pairing-progress" data-cozie-entries="pumping" aria-label="首次吸乳演示入口" hidden>
-        <li><button type="button" class="pairing-command" data-cozie-action="warning" disabled>暴雷小卡片</button></li>
-        <li><button type="button" class="pairing-command" data-cozie-action="workflow" disabled>吸乳中Workflow</button></li>
-        <li><button type="button" class="pairing-command" data-cozie-action="report" disabled>结算页升级</button></li>
-        <li><button type="button" class="pairing-command" data-cozie-action="overview" disabled>设备页浅层化</button></li>
-        <li><button type="button" class="pairing-command" data-cozie-action="widget" disabled>桌面小组件</button></li>
+      <ol class="pairing-progress" data-cozie-entries="pumping" aria-label="吸乳伴侣演示入口" hidden>
       </ol>
     </aside>
   </article>
@@ -1548,7 +1559,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const copyTemplate = document.getElementById(repeatUse ? 'repeat-use-copy-template' : 'first-use-copy-template');
     const copy = copyTemplate.content.firstElementChild.cloneNode(true);
     if (copyNumber === 2) setupBalanceCopy(heading, copy);
-    if (copyNumber !== 0) card.querySelector('[data-cozie-action="manual"]').closest('li').remove();
     if (copyNumber === 0) {
       const pumping = card.querySelector('[data-cozie-mode="pumping"]');
       const equipment = pumping.cloneNode(false);
@@ -1557,13 +1567,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       pumping.before(equipment);
       pumping.textContent = '吸乳伴侣';
       const companion = card.querySelector('[data-cozie-entries="pumping"]');
-      companion.setAttribute('aria-label', '吸乳伴侣演示入口');
-      companion.querySelector('[data-cozie-action="overview"]').closest('li').remove();
-      companion.querySelector('[data-cozie-action="widget"]').textContent = 'Widget配置';
       const entries = companion.cloneNode(false);
       entries.dataset.cozieEntries = 'equipment';
       entries.setAttribute('aria-label', '设备使用演示入口');
-      entries.append(companion.querySelector('[data-cozie-action="warning"]').closest('li'));
+      setShortcuts(entries, [
+        ['assistant','全部设备助手'], ['warning','吸乳前提醒'], ['beginner','新手引导']
+      ]);
+      setShortcuts(companion, [
+        ['workflow','吸乳中 Workflow'], ['report','结算页丨首次完成'], ['widget','Widget 配置']
+      ]);
       companion.before(entries);
     }
     card.prepend(copy);
@@ -1605,12 +1617,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       settlementEntries.setAttribute('aria-label', '吸奶器快控演示入口');
       controlEntries.setAttribute('aria-label', '个性化学习演示入口');
       setShortcuts(settlementEntries, [
-        ['widget', 'Widget启停'], ['widget-connect', 'Widget连接'],
-        ['home-pump', '首页启动'],
-        ['device-pump', 'Device页启停'], ['device-connect', 'Device页重连']
+        ['widget','Widget 设备控制'], ['home-pump','首页 设备控制']
       ]);
       setShortcuts(controlEntries, [
-        ['report', '结算页'], ['learning', '控制页-学习中'], ['learned', '控制页-学习完成']
+        ['report','结算页丨多次完成'], ['learned','控制页丨学习完成'],
+        ['smart','智能功能开关'], ['adjust','调整提醒'], ['parts','耗材提醒']
       ]);
     }
     if (copyNumber) {
@@ -1851,7 +1862,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const names=['数据采集','数据清洗','总结规律','规律稳定性','学习完成','动态调整'];
     let pinned=-1;
     function draw(root,full){
-      const w=full?166:88, gap=full?52:14, step=w+gap, width=step*5+w+2;
+      const w=full?166:88, gap=full?52:19, step=w+gap, width=step*5+w+2;
       const x=i=>1+i*step;
       const label=(cx,y,text,size=full?16:14,bold=false)=>`<text x="${cx}" y="${y}" dy=".35em" font-size="${size}" font-weight="${bold?700:500}">${text}</text>`;
       const box=(i,y,h,fill='var(--surface)',stroke='var(--line)')=>`<rect x="${x(i)}" y="${y}" rx="7" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}"/>`;
