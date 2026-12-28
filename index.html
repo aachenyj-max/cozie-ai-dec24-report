@@ -236,7 +236,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   main > .device-chapter:last-child { padding-bottom: max(64px, 50svh - 330px); }
   .device-chapter h2 { margin: 8px 0 0; font-size: 36px; line-height: 1.35; letter-spacing: .2px; }
   .device-chapter .eyebrow::before { width: 22px; height: 2px; }
-  .device-chapter h2 + .device-embed { margin-top: 24px; }
+  .chapter-demo-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:8px; }
+  .device-chapter .chapter-demo-heading h2 { margin:0; }
+  .chapter-demo-heading a { font:600 14px/1.5 var(--sans); color:var(--accent); text-decoration:none; padding:7px 0; white-space:nowrap; }
+  .chapter-demo-heading a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .device-chapter :is(h2,.chapter-demo-heading) + .device-embed { margin-top: 24px; }
   .device-embed h3 { font: 700 21px/1.5 var(--sans); }
   .device-phone-stage { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; padding: 22px; background: var(--surface); border-radius: 18px; }
   .device-embed { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr); gap: 16px; padding: 16px; border-radius: 24px; }
@@ -1012,7 +1016,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="device-phone-stage">
       <div class="cozie-viewport">
         <progress class="cozie-loader" max="100" value="0" aria-label="设备演示加载进度"></progress>
-        <iframe data-src="./Cozie供需平衡Demo.html?cozie=report-demo&amp;v=b0200ffd55e2#v1/nudge" width="620" height="936" title="Cozie AI 设备交互演示"></iframe>
+        <iframe data-src="./Cozie供需平衡Demo.html?cozie=report-demo&amp;v=b0200ffd55e2-standby#v1/nudge" width="620" height="936" title="Cozie AI 设备交互演示"></iframe>
       </div>
       <p class="cozie-status" role="status" hidden></p>
     </div>
@@ -1575,7 +1579,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   function setupBalanceCopy(heading, copy) {
-    const title = '供需平衡 v1.0哺乳喂养服务';
+    const title = '供需平衡 v1.0｜哺乳喂养服务';
     heading.textContent = title;
     copy.querySelector('.eyebrow').textContent = title;
     copy.querySelector(':scope > h3').textContent = '基础逻辑';
@@ -1631,7 +1635,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const repeatUse = copyNumber === 1;
     const balance = copyNumber === 2;
     const heading = chapter.querySelector('h2');
-    if (repeatUse) heading.textContent = '多次使用';
+    if (repeatUse) heading.textContent = '用户多次使用';
 
     const card = document.getElementById('cozie-demo-template').content.firstElementChild.cloneNode(true);
     const copyTemplate = document.getElementById(repeatUse ? 'repeat-use-copy-template' : 'first-use-copy-template');
@@ -1652,7 +1656,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         ['assistant','全部设备助手'], ['warning','吸乳前提醒']
       ]);
       setShortcuts(companion, [
-        ['beginner','新手引导'], ['workflow','吸乳中 Workflow'], ['report','结算页丨首次完成'], ['widget','Widget 配置']
+        ['beginner','新手引导'], ['workflow','吸乳中 Workflow'], ['letdown','识别奶阵'], ['report','结算页丨首次完成'], ['widget','Widget 配置']
       ]);
       companion.before(entries);
     }
@@ -1770,6 +1774,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const origin = location.protocol === 'file:' ? 'null' : location.origin;
     const targetOrigin = origin === 'null' ? '*' : origin;
     const frameURL = new URL(frame.dataset.src, location.href);
+    {
+      const link = document.createElement('a');
+      const url = new URL(frameURL);
+      url.searchParams.delete('cozie');
+      if (!balance) url.searchParams.set('flow',repeatUse ? 'repeat' : 'first-use');
+      if (repeatUse) {
+        url.searchParams.set('landing','device');
+        url.hash = 'widget';
+      }
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = '打开 Demo ↗';
+      link.setAttribute('aria-label','打开' + heading.textContent + ' Demo（新标签页）');
+      const row = document.createElement('div');
+      row.className = 'chapter-demo-heading';
+      heading.before(row);
+      row.append(heading,link);
+    }
     if (copyNumber === 0) frameURL.searchParams.set('flow', 'first-use');
     if (repeatUse) frameURL.searchParams.set('flow', 'repeat');
     if (repeatUse) frameURL.hash = 'device';
