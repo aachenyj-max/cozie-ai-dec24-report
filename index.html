@@ -1576,7 +1576,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       timeout = setTimeout(() => {
         loader.hidden = true;
         showStatus('演示加载超时，可点「重置演示」重试。');
-      }, 18000);
+      }, balance ? 65000 : 18000);
       frame.src = url.href;
     }
 

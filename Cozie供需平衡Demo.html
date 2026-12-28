@@ -100,7 +100,8 @@
     const id = ++lastPreview;
     window.openDemoScene(action === 'settlement' ? 'report' : 'home');
     if (action === 'settlement') return true;
-    for (let i=0;i<160 && id===lastPreview;i++) {
+    const deadline = Date.now() + 60000;
+    while (id === lastPreview && Date.now() < deadline) {
       const smart = document.querySelector('iframe.smart-home')?.contentWindow;
       if (smart?.showBalancePreview && smart.document.querySelector('.sc-rail-wrap')) {
         await smart.showBalancePreview(action);
