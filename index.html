@@ -435,7 +435,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .equipment-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .companion-tabs { grid-template-columns: 1fr 1.43fr 1.08fr; }
   #first-use-assistant { min-height: 88px; }
-  #first-use-experiment ul ul { margin-block: 6px 0; }
+  .experiment-note > b { align-self:flex-start; }
+  .experiment-note > div { min-width:0; }
+  .experiment-note em { display:block; font:italic 400 12px/1.45 var(--sans); color:var(--muted); overflow-wrap:anywhere; }
+  .first-use-copy .experiment-note ul { margin:10px 0 0; padding-left:1.2em; font-weight:400; }
+  .experiment-note li::marker, .experiment-note strong, .experiment-note strong em { color:var(--accent); }
+  .experiment-note strong em { font-weight:600; }
   #first-use-experiment li { text-wrap: pretty; }
   .journey{container-type:inline-size;font:13px/1.55 var(--sans);color:var(--text)}
   .journey.large{width:min(1170px,calc(100vw - 36px))}
@@ -831,8 +836,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <h3>智能激活</h3>
       <p>二维码中带着 Air1 Pro 的信息</p>
     </div>
-    <h3 data-topic="equipment">设备使用</h3>
-    <div data-topic="equipment" class="device-scene-tabs first-use-tabs equipment-tabs" role="tablist" aria-label="设备使用">
+    <h3 data-topic="equipment">设备助手</h3>
+    <div data-topic="equipment" class="device-scene-tabs first-use-tabs equipment-tabs" role="tablist" aria-label="设备助手">
       <button type="button" role="tab" id="first-use-assistant-tab" aria-controls="first-use-assistant" aria-selected="true">设备助手 v1.0</button>
       <button type="button" role="tab" id="first-use-voc-tab" aria-controls="first-use-voc" aria-selected="false" tabindex="-1">退机 VOC</button>
     </div>
@@ -859,14 +864,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <button type="button" role="tab" id="first-use-feedback-tab" aria-controls="first-use-feedback" aria-selected="false" tabindex="-1">用研丨<br>家庭使用反馈</button>
     </div>
     <div data-topic="pumping" role="tabpanel" id="first-use-experiment" aria-labelledby="first-use-experiment-tab" tabindex="0" hidden>
-      <ul>
-        <li>产后早期哺乳支持或泌乳咨询（<em lang="en">postpartum lactation support/consultation</em>）
+      <div class="voc-hypothesis experiment-note" role="note">
+        <b><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8zM10 20h4m-3 2h2"/></svg>背景</b>
+        <div>产后早期哺乳支持或泌乳咨询
+          <em lang="en">postpartum lactation support/consultation</em>
           <ul>
-            <li>含接与哺乳姿势指导（<em lang="en">latch and positioning assistance</em>）</li>
-            <li>手挤初乳指导（<em lang="en">hand-expression instruction</em>）</li>
-            <li><strong>吸奶器使用指导（<em lang="en">breast-pump education</em>）</strong></li>
+            <li>含接与哺乳姿势指导<em lang="en">latch and positioning assistance</em></li>
+            <li>手挤初乳指导<em lang="en">hand-expression instruction</em></li>
+            <li><strong>吸奶器使用指导<em lang="en">breast-pump education</em></strong></li>
           </ul>
-        </li>
+        </div>
+      </div>
+      <ul>
         <li><strong>平均奶量提升 <span class="first-use-number">26.1%</span></strong></li>
         <li><a href="https://momcozy-in.feishu.cn/wiki/E58UwiUchiWMuYktQYjcrM8Bnzd" target="_blank" rel="noopener">实验报告</a></li>
       </ul>
@@ -978,7 +987,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const heading=i=>bands[Math.floor(i/2)]+' · '+phases[i][0];
     const bandHTML=bands.map(label=>`<div class="feed-band">${label}</div>`).join('');
     const indicators=['生长曲线','小便','大便'];
-    const focusByBand=[[0,1,2],[0,1],[2]];
+    const focusByBand=[[0,1,2],[0,1],[0,2]];
     const priority=(i,j)=>focusByBand[Math.floor(i/2)].includes(j)?'primary':'secondary';
     const items=i=>phases[i].slice(1).map((lines,j)=>`<div class="feed-item" data-priority="${priority(i,j)}"><b>${indicators[j]}</b><div>${lines.map(line=>`<span>${formatFeedingLine(line)}</span>`).join('')}</div></div>`).join('');
     panel.classList.add('feeding');
@@ -1563,18 +1572,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const pumping = card.querySelector('[data-cozie-mode="pumping"]');
       const equipment = pumping.cloneNode(false);
       equipment.dataset.cozieMode = 'equipment';
-      equipment.textContent = '设备使用';
+      equipment.textContent = '设备助手';
       pumping.before(equipment);
       pumping.textContent = '吸乳伴侣';
       const companion = card.querySelector('[data-cozie-entries="pumping"]');
       const entries = companion.cloneNode(false);
       entries.dataset.cozieEntries = 'equipment';
-      entries.setAttribute('aria-label', '设备使用演示入口');
+      entries.setAttribute('aria-label', '设备助手演示入口');
       setShortcuts(entries, [
-        ['assistant','全部设备助手'], ['warning','吸乳前提醒'], ['beginner','新手引导']
+        ['assistant','全部设备助手'], ['warning','吸乳前提醒']
       ]);
       setShortcuts(companion, [
-        ['workflow','吸乳中 Workflow'], ['report','结算页丨首次完成'], ['widget','Widget 配置']
+        ['beginner','新手引导'], ['workflow','吸乳中 Workflow'], ['report','结算页丨首次完成'], ['widget','Widget 配置']
       ]);
       companion.before(entries);
     }
@@ -1611,7 +1620,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (repeatUse) {
       card.querySelector('[data-cozie-mode="activation"]').textContent = '吸奶器快控';
       card.querySelector('[data-cozie-mode="pumping"]').textContent = '个性化学习';
-      card.querySelector('.is-reset small').textContent = '回到Device页';
+      card.querySelector('.is-reset small').textContent = '回到桌面';
       const settlementEntries = card.querySelector('[data-cozie-entries="activation"]');
       const controlEntries = card.querySelector('[data-cozie-entries="pumping"]');
       settlementEntries.setAttribute('aria-label', '吸奶器快控演示入口');
@@ -1725,7 +1734,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       for (const button of modeButtons) {
         const selected = button.dataset.cozieMode === mode;
         button.setAttribute('aria-pressed', String(selected));
-        if (repeatUse && selected) resetHint.textContent = mode === 'activation' ? '回到Device页' : '回到个性化学习';
+        if (repeatUse && selected) resetHint.textContent = mode === 'activation' ? '回到桌面' : '回到个性化学习';
       }
       for (const list of entryLists) {
         list.hidden = list.dataset.cozieEntries !== mode;
@@ -1736,9 +1745,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     }
     function reset(action = 'device', mode = 'activation') {
+      requestId = 0;
+      requestedMode = mode;
       const url = new URL(frameURL);
       url.searchParams.set('instance', String(++instance));
-      if (repeatUse) url.searchParams.set('landing', mode === 'pumping' ? 'control' : 'idle');
+      if (repeatUse) {
+        if (mode === 'activation') action = 'widget';
+        url.searchParams.set('landing', mode === 'pumping' ? 'control' : 'widget');
+      }
       else if (action === 'sign-in') url.hash = 'v1/nudge';
       else if (mode !== 'activation') {
         url.hash = 'device';
@@ -1776,6 +1790,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         viewport.classList.add('is-ready');
         for (const button of triggerButtons) button.disabled = false;
         showStatus('');
+      } else if (message.type === 'cozie-report-stage' && message.requestId === requestId && !balance) {
+        const entry = triggerButtons.find(button => button.closest('[data-cozie-entries]') &&
+          button.dataset.cozieAction === message.action);
+        if (!entry) return;
+        const mode = entry.closest('[data-cozie-entries]').dataset.cozieEntries;
+        if (copyNumber === 0 && mode !== activeMode && mode !== 'activation') {
+          selectFirstUseTab(card.querySelector(mode === 'equipment' ? '#first-use-assistant-tab' : '#first-use-modes-tab'));
+        }
+        requestedMode = mode;
+        showAction(message.action, mode);
       } else if (message.type === 'cozie-report-result' && message.requestId === requestId) {
         if (message.opened) showAction(message.action, requestedMode);
         else showStatus('此入口未能打开，可重置演示后重试。');
@@ -1807,7 +1831,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       });
     }
     if (copyNumber) {
-      if (repeatUse) showAction('device', activeMode);
+      if (repeatUse) showAction('widget', activeMode);
       const observer = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
