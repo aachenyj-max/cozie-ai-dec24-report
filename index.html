@@ -304,6 +304,40 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .first-use-chart-preview:has(.similarity) form{position:sticky;left:0}
 
   [id^="single-mode"]{scroll-margin-top:190px}
+  .level-stages { container-type:inline-size; margin:12px 0; font:12px/1.5 var(--sans); color:#54464c; font-variant-numeric:tabular-nums }
+  .level-stages.full { width:min(1060px,calc(100vw - 48px)); background:white; padding:clamp(12px,2vw,28px); border-radius:16px; margin:0; font-size:14px }
+  .level-stages header { display:flex; align-items:center; justify-content:space-between; gap:6px; color:#77676e }
+  .level-stages .sim-zoom { opacity:1; border:1px solid #eae3e0; border-radius:6px; color:#92294a; background:white; padding:4px 7px; font:16px/1 var(--sans) }
+  .level-stages h3 { margin:0 0 6px; font:700 21px/1.4 var(--sans); color:#301e25 }
+  .level-plot { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); position:relative; margin:12px 0 12px 2.4em; text-align:center; font-size:clamp(10px,2.65cqw,15px); --height:clamp(125px,34cqw,300px) }
+  .level-plot > b { color:#92294a; padding-bottom:10px; font-size:1.1em }
+  .level-plot .level-grid { position:absolute; inset:calc(1.65em + 10px) 0 auto; height:var(--height); pointer-events:none }
+  .level-grid span { position:absolute; left:0; right:0; border-top:1px solid #ebe4e1 }
+  .level-grid i { position:absolute; right:calc(100% + 6px); transform:translateY(-50%); color:#806f77; font-style:normal }
+  .level-plot button { position:relative; background:none; border:0; padding:0; font:inherit; color:inherit; text-align:center; min-width:0 }
+  .level-plot button:nth-of-type(3)::before,.level-plot button:nth-of-type(5)::before { content:""; position:absolute; left:0; top:-6px; height:calc(var(--height) + 6px); border-left:1px dashed #dfa2b4 }
+  .level-plot button > span:first-child { display:flex; height:var(--height); align-items:end; justify-content:center; margin-bottom:6px }
+  .level-plot button i { display:block; position:relative; background:var(--tone); width:55%; border-radius:4px 4px 1px 1px; transform-origin:bottom; transition:background .18s }
+  .level-plot button i b { position:absolute; bottom:calc(100% + 3px); left:50%; transform:translateX(-50%); font:700 1.06em/1.2 var(--sans); color:#92294a }
+  .level-plot button small { display:block; color:#786970; font-size:.94em }
+  .level-plot button:is(:hover,:focus-visible,[aria-pressed=true]) i { background:#800b2b; box-shadow:0 0 0 2px #f9dce5 }
+  .level-plot button:is(:hover,:focus-visible,[aria-pressed=true]) { color:#92294a }
+  .level-plot .stage-long { display:none }
+  .level-plot .stage-long,.level-plot .stage-short { font-style:normal }
+  .level-plot button i b { background:white; padding:0 1px }
+  @container (min-width:580px) {
+    .level-plot .stage-long { display:inline }
+    .level-plot .stage-short { display:none }
+  }
+  @container (max-width:330px) {
+    .level-plot button small span { display:block; line-height:1.2 }
+  }
+  .level-stages footer { line-height:1.7; color:#75646b }
+  @container (max-width:370px) { .level-plot { margin-left:2em } .level-plot button small { font-size:9px } }
+  @media(prefers-reduced-motion:no-preference) {
+    details[open] .level-plot button i,.level-stages.full .level-plot button i { animation:level-rise .44s cubic-bezier(.25,.8,.25,1) backwards; animation-delay:var(--delay) }
+    @keyframes level-rise { from { transform:scaleY(0);opacity:0 } }
+  }
   .mode-bars{margin:12px 0 0;color:var(--ink);font:13px/1.5 var(--sans);font-variant-numeric:tabular-nums;container-type:inline-size}
   .mode-bars .mode-row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:7px 4px;width:100%;padding:9px 0;background:none;border:0;border-radius:0;color:inherit;text-align:left;font:inherit}
   .mode-row small{font-size:12px;color:var(--text)}
@@ -353,6 +387,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .first-use-tabs button { padding-inline: 4px; text-align: center; }
   .use-topic { margin-top:22px; transform-origin:left top; }
   .use-topic h3 { margin:0; font:700 20px/1.4 var(--sans); transform-origin:left center; }
+  /* Auto Match icon from the device demo */
+  .use-topic[data-topic="pumping"] .topic-trigger { position:relative; }
+  .topic-trigger > .topic-label { display:inline-block; transform:translateX(0); }
+  .topic-trigger[aria-expanded="true"] > .topic-label { transform:translateX(calc(1em + 6px)); }
+  .use-topic[data-topic="pumping"] .topic-trigger[aria-expanded="true"]::before {
+    opacity:1; transform:translateY(-50%) scale(1);
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .topic-trigger > .topic-label, .use-topic[data-topic="pumping"] .topic-trigger::before {
+      transition:transform 380ms cubic-bezier(.3,0,.15,1), opacity 260ms ease;
+    }
+  }
+  .use-topic[data-topic="pumping"] .topic-trigger::before {
+    content:""; position:absolute; top:50%; left:0; width:1em; height:1em;
+    opacity:0; transform:translateY(-50%) scale(.35); pointer-events:none;
+    background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjIgMiAyMS41IDIxLjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCI+CjwhLS0gRmlnbWEgMzA0OjI0NjUyLiBUaGUgc291cmNlIG1hc2tzIHVzZSBhIHZlcnRpY2FsbHkgZmxpcHBlZCBjb29yZGluYXRlIHN5c3RlbS4gLS0+CjxzdHlsZT4KQGtleWZyYW1lcyBtb3ZlMHswJXt0cmFuc2Zvcm06dHJhbnNsYXRlKDBweCwwcHgpfTUle3RyYW5zZm9ybTp0cmFuc2xhdGUoLTAuMDI4cHgsLTAuMDYycHgpfTEwJXt0cmFuc2Zvcm06dHJhbnNsYXRlKC0wLjExOXB4LC0wLjI2OXB4KX0xNSV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgtMC4yOHB4LC0wLjY2MnB4KX0yMCV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgtMC41MTVweCwtMS4zMjVweCl9MjUle3RyYW5zZm9ybTp0cmFuc2xhdGUoLTAuNzc2cHgsLTIuMzM3cHgpfTMwJXt0cmFuc2Zvcm06dHJhbnNsYXRlKC0wLjkwMnB4LC0zLjcxN3B4KX0zNSV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgtMC42MnB4LC01LjI2M3B4KX00MCV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgwLjE0cHgsLTYuNTY4cHgpfTQ1JXt0cmFuc2Zvcm06dHJhbnNsYXRlKDEuMDg5cHgsLTcuNDQ0cHgpfTUwJXt0cmFuc2Zvcm06dHJhbnNsYXRlKDEuOTg1cHgsLTcuOTg5cHgpfTU1JXt0cmFuc2Zvcm06dHJhbnNsYXRlKDIuNzQ4cHgsLTguMzNweCl9NjAle3RyYW5zZm9ybTp0cmFuc2xhdGUoMy4zNzJweCwtOC41NDhweCl9NjUle3RyYW5zZm9ybTp0cmFuc2xhdGUoMy44NzFweCwtOC42OXB4KX03MCV7dHJhbnNmb3JtOnRyYW5zbGF0ZSg0LjI2OXB4LC04Ljc4NHB4KX03NSV7dHJhbnNmb3JtOnRyYW5zbGF0ZSg0LjU3NHB4LC04Ljg0NXB4KX04MCV7dHJhbnNmb3JtOnRyYW5zbGF0ZSg0LjgwNXB4LC04Ljg4NHB4KX04NSV7dHJhbnNmb3JtOnRyYW5zbGF0ZSg0Ljk3NHB4LC04LjkwOXB4KX05MCV7dHJhbnNmb3JtOnRyYW5zbGF0ZSg1LjA4NXB4LC04LjkyM3B4KX05NSV7dHJhbnNmb3JtOnRyYW5zbGF0ZSg1LjE0OHB4LC04LjkzcHgpfTEwMCV7dHJhbnNmb3JtOnRyYW5zbGF0ZSg1LjE2NHB4LC04LjkzMnB4KX19CkBrZXlmcmFtZXMgbW92ZTF7MCV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgwcHgsMHB4KX01JXt0cmFuc2Zvcm06dHJhbnNsYXRlKC0wLjAwNnB4LC0wLjA2MnB4KX0xMCV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgtMC4wMzFweCwtMC4yNjZweCl9MTUle3RyYW5zZm9ybTp0cmFuc2xhdGUoLTAuMDg3cHgsLTAuNjM5cHgpfTIwJXt0cmFuc2Zvcm06dHJhbnNsYXRlKC0wLjIwN3B4LC0xLjIyMXB4KX0yNSV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgtMC40NDdweCwtMi4wMzJweCl9MzAle3RyYW5zZm9ybTp0cmFuc2xhdGUoLTAuODgycHgsLTMuMDRweCl9MzUle3RyYW5zZm9ybTp0cmFuc2xhdGUoLTEuNTY2cHgsLTQuMTM3cHgpfTQwJXt0cmFuc2Zvcm06dHJhbnNsYXRlKC0yLjQ1OHB4LC01LjE1OHB4KX00NSV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgtMy40MzJweCwtNS45ODlweCl9NTAle3RyYW5zZm9ybTp0cmFuc2xhdGUoLTQuMzY0cHgsLTYuNjA5cHgpfTU1JXt0cmFuc2Zvcm06dHJhbnNsYXRlKC01LjE4N3B4LC03LjA1M3B4KX02MCV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgtNS44ODJweCwtNy4zNjhweCl9NjUle3RyYW5zZm9ybTp0cmFuc2xhdGUoLTYuNDUycHgsLTcuNTg5cHgpfTcwJXt0cmFuc2Zvcm06dHJhbnNsYXRlKC02LjkxcHgsLTcuNzQ1cHgpfTc1JXt0cmFuc2Zvcm06dHJhbnNsYXRlKC03LjI2N3B4LC03Ljg1M3B4KX04MCV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgtNy41NDFweCwtNy45MjdweCl9ODUle3RyYW5zZm9ybTp0cmFuc2xhdGUoLTcuNzM5cHgsLTcuOTc1cHgpfTkwJXt0cmFuc2Zvcm06dHJhbnNsYXRlKC03Ljg2OXB4LC04LjAwNHB4KX05NSV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgtNy45NDJweCwtOC4wMTlweCl9MTAwJXt0cmFuc2Zvcm06dHJhbnNsYXRlKC03Ljk2NHB4LC04LjAyM3B4KX19CkBrZXlmcmFtZXMgbW92ZTJ7MCV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgtMTAuOTAxcHgsOC40NTJweCl9NSV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgtMTAuODI2cHgsOC40NTFweCl9MTAle3RyYW5zZm9ybTp0cmFuc2xhdGUoLTEwLjU0cHgsOC40NDNweCl9MTUle3RyYW5zZm9ybTp0cmFuc2xhdGUoLTEwLjAwN3B4LDguNDE2cHgpfTIwJXt0cmFuc2Zvcm06dHJhbnNsYXRlKC05LjE2MXB4LDguMzQ4cHgpfTI1JXt0cmFuc2Zvcm06dHJhbnNsYXRlKC03LjkzNXB4LDguMTk5cHgpfTMwJXt0cmFuc2Zvcm06dHJhbnNsYXRlKC02LjMzNXB4LDcuOTA2cHgpfTM1JXt0cmFuc2Zvcm06dHJhbnNsYXRlKC00LjUxMnB4LDcuMzk5cHgpfTQwJXt0cmFuc2Zvcm06dHJhbnNsYXRlKC0yLjc1NnB4LDYuNjQ2cHgpfTQ1JXt0cmFuc2Zvcm06dHJhbnNsYXRlKC0xLjMzNnB4LDUuNjhweCl9NTAle3RyYW5zZm9ybTp0cmFuc2xhdGUoLTAuMzgzcHgsNC41OTdweCl9NTUle3RyYW5zZm9ybTp0cmFuc2xhdGUoMC4xMjVweCwzLjU0cHgpfTYwJXt0cmFuc2Zvcm06dHJhbnNsYXRlKDAuMzIxcHgsMi42MjFweCl9NjUle3RyYW5zZm9ybTp0cmFuc2xhdGUoMC4zNDhweCwxLjg3NnB4KX03MCV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgwLjI5N3B4LDEuMjkxcHgpfTc1JXt0cmFuc2Zvcm06dHJhbnNsYXRlKDAuMjIxcHgsMC44NDFweCl9ODAle3RyYW5zZm9ybTp0cmFuc2xhdGUoMC4xNDdweCwwLjUxNHB4KX04NSV7dHJhbnNmb3JtOnRyYW5zbGF0ZSgwLjA4NHB4LDAuMjc4cHgpfTkwJXt0cmFuc2Zvcm06dHJhbnNsYXRlKDAuMDM3cHgsMC4xMTlweCl9OTUle3RyYW5zZm9ybTp0cmFuc2xhdGUoMC4wMDlweCwwLjAyOXB4KX0xMDAle3RyYW5zZm9ybTp0cmFuc2xhdGUoMHB4LDBweCl9fQpAa2V5ZnJhbWVzIHNocmlua3t0b3t0cmFuc2Zvcm06c2NhbGUoMCl9fQpAa2V5ZnJhbWVzIHBhc3N7dG97dHJhbnNmb3JtOnNjYWxlKC41NDU0NTUpfX0KQGtleWZyYW1lcyBncm93e2Zyb217dHJhbnNmb3JtOnNjYWxlKDApfXRve3RyYW5zZm9ybTpzY2FsZSgxLjEpfX0KQGtleWZyYW1lcyBsZWF2ZXswJXtvcGFjaXR5OjF9NzUuOTY0JSwxMDAle29wYWNpdHk6MH19CkBrZXlmcmFtZXMgZW50ZXJ7MCUsMjUuMDE5JXtvcGFjaXR5OjB9MTAwJXtvcGFjaXR5OjF9fQpAa2V5ZnJhbWVzIGZsb3d7MCUsOTQuMjElLDEwMCV7c3RvcC1jb2xvcjojZmZjODkyfTE0JXtzdG9wLWNvbG9yOiNkZTU5OGV9NDEuNyV7c3RvcC1jb2xvcjojNTUyYzk1fTcyLjMle3N0b3AtY29sb3I6I2Y4NjE4ZH19CkBtZWRpYSAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjpuby1wcmVmZXJlbmNlKSB7Ci5tMHthbmltYXRpb246bW92ZTAgMnMgbGluZWFyIGluZmluaXRlLGxlYXZlIDJzIGVhc2UtaW4tb3V0IGluZmluaXRlfQoubTF7YW5pbWF0aW9uOm1vdmUxIDJzIGxpbmVhciBpbmZpbml0ZX0KLm0ye2FuaW1hdGlvbjptb3ZlMiAycyBsaW5lYXIgaW5maW5pdGUsZW50ZXIgMnMgZWFzZS1pbi1vdXQgaW5maW5pdGV9Ci5zMHthbmltYXRpb246c2hyaW5rIDJzIGN1YmljLWJlemllciguNSwwLC4yNjMsMSkgaW5maW5pdGV9Ci5zMXthbmltYXRpb246cGFzcyAycyBjdWJpYy1iZXppZXIoLjUsMCwuMjU3LDEpIGluZmluaXRlfQouczJ7YW5pbWF0aW9uOmdyb3cgMnMgY3ViaWMtYmV6aWVyKC41LDAsLjI4NCwxKSBpbmZpbml0ZX0Kc3RvcHthbmltYXRpb246ZmxvdyAycyBjdWJpYy1iZXppZXIoLjUsMCwuNSwxKSBpbmZpbml0ZX0KfQoubTJ7b3BhY2l0eTowfQo8L3N0eWxlPgo8ZGVmcz4KPG1hc2sgaWQ9InN0YXJzIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSIwIiB5PSIwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiPgo8ZyBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcuMDM2IDYuOTc3KSI+PGcgY2xhc3M9Im1vdmUgbTAiPjxnIGNsYXNzPSJzaXplIHMwIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNC41MTUgLTQuNTE1KSIgZD0iTTQuNTE1IDAuMzE1TDQuODM4MjIgMS43NDk5NEM1LjExMjQyIDIuOTY3MDkgNi4wNjI4OCAzLjkxNzU5IDcuMjgwMDQgNC4xOTE3Nkw4LjcxNSA0LjUxNUw3LjI4MDA0IDQuODM4MjRDNi4wNjI4OCA1LjExMjQxIDUuMTEyNDIgNi4wNjI4OCA0LjgzODIyIDcuMjgwMDRMNC41MTUgOC43MTVMNC4xOTE3OCA3LjI4MDA0QzMuOTE3NTggNi4wNjI4OCAyLjk2NzEyIDUuMTEyNDEgMS43NDk5NiA0LjgzODI0TDAuMzE1IDQuNTE1TDEuNzQ5OTYgNC4xOTE3NkMyLjk2NzA2IDMuOTE3NTkgMy45MTc1OCAyLjk2NzA5IDQuMTkxNzggMS43NDk5NUw0LjUxNSAwLjMxNVoiIHN0cm9rZS13aWR0aD0iMC42MyIvPjwvZz48L2c+PC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNSAxNSkiPjxnIGNsYXNzPSJtb3ZlIG0xIj48ZyBjbGFzcz0ic2l6ZSBzMSI+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTguMjc3NSAtOC4yNzc1KSIgZD0iTTguMjc3NSAwLjU3NzVMOC44NzAwNyAzLjIwODIzQzkuMzcyNzcgNS40Mzk2NiAxMS4xMTUzIDcuMTgyMjQgMTMuMzQ2NyA3LjY4NDlMMTUuOTc3NSA4LjI3NzVMMTMuMzQ2NyA4Ljg3MDFDMTEuMTE1MyA5LjM3Mjc2IDkuMzcyNzcgMTEuMTE1MyA4Ljg3MDA3IDEzLjM0NjdMOC4yNzc1IDE1Ljk3NzVMNy42ODQ5MyAxMy4zNDY3QzcuMTgyMjMgMTEuMTE1MyA1LjQzOTcyIDkuMzcyNzYgMy4yMDgyNiA4Ljg3MDFMMC41Nzc1IDguMjc3NUwzLjIwODI2IDcuNjg0OUM1LjQzOTYxIDcuMTgyMjQgNy4xODIyMyA1LjQzOTY2IDcuNjg0OTMgMy4yMDgyNEw4LjI3NzUgMC41Nzc1WiIgc3Ryb2tlLXdpZHRoPSIxLjE1NSIvPjwvZz48L2c+PC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNSAxNSkiPjxnIGNsYXNzPSJtb3ZlIG0yIj48ZyBjbGFzcz0ic2l6ZSBzMiI+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTcgLTcpIiBkPSJNNyAwTDcuNTM4NyAyLjM5MTU3QzcuOTk1NyA0LjQyMDE1IDkuNTc5OCA2LjAwNDMxIDExLjYwODQgNi40NjEyN0wxNCA3TDExLjYwODQgNy41Mzg3M0M5LjU3OTggNy45OTU2OSA3Ljk5NTcgOS41Nzk4IDcuNTM4NyAxMS42MDg0TDcgMTRMNi40NjEzIDExLjYwODRDNi4wMDQzIDkuNTc5OCA0LjQyMDIgNy45OTU2OSAyLjM5MTYgNy41Mzg3M0wwIDdMMi4zOTE2IDYuNDYxMjdDNC40MjAxIDYuMDA0MzEgNi4wMDQzIDQuNDIwMTUgNi40NjEzIDIuMzkxNThMNyAwWiIgc3Ryb2tlLXdpZHRoPSIxLjA1Ii8+PC9nPjwvZz48L2c+CjwvZz48L21hc2s+CjxyYWRpYWxHcmFkaWVudCBpZD0iZmxvdyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIwIiBjeT0iMCIgcj0iMSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgtMzYuNDIgLTMuMTkgMy45MiAtNDQuNjkgMTAuMzk1IDMwLjg1KSI+CjxzdG9wIG9mZnNldD0iMC4wMDAwMCIgc3RvcC1jb2xvcj0iI2ZmYzg5MiIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTotMi4wMDAwMHMiLz4KPHN0b3Agb2Zmc2V0PSIwLjA0MTY3IiBzdG9wLWNvbG9yPSIjZmZjODkyIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5Oi0xLjkyODMzcyIvPgo8c3RvcCBvZmZzZXQ9IjAuMDgzMzMiIHN0b3AtY29sb3I9IiNmZmM4OTIiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6LTEuODU2NjdzIi8+CjxzdG9wIG9mZnNldD0iMC4xMjUwMCIgc3RvcC1jb2xvcj0iI2ZmYzg5MiIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTotMS43ODUwMHMiLz4KPHN0b3Agb2Zmc2V0PSIwLjE2NjY3IiBzdG9wLWNvbG9yPSIjZmZjODkyIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5Oi0xLjcxMzMzcyIvPgo8c3RvcCBvZmZzZXQ9IjAuMjA4MzMiIHN0b3AtY29sb3I9IiNmZjkyN2YiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6LTEuNjQxNjdzIi8+CjxzdG9wIG9mZnNldD0iMC4yNTAwMCIgc3RvcC1jb2xvcj0iI2ZmOTI3ZiIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTotMS41NzAwMHMiLz4KPHN0b3Agb2Zmc2V0PSIwLjI5MTY3IiBzdG9wLWNvbG9yPSIjZmY5MjdmIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5Oi0xLjQ5ODMzcyIvPgo8c3RvcCBvZmZzZXQ9IjAuMzMzMzMiIHN0b3AtY29sb3I9IiNmODYxOGQiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6LTEuNDI2NjdzIi8+CjxzdG9wIG9mZnNldD0iMC4zNzUwMCIgc3RvcC1jb2xvcj0iI2Y4NjE4ZCIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTotMS4zNTUwMHMiLz4KPHN0b3Agb2Zmc2V0PSIwLjQxNjY3IiBzdG9wLWNvbG9yPSIjZjg2MThkIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5Oi0xLjI4MzMzcyIvPgo8c3RvcCBvZmZzZXQ9IjAuNDU4MzMiIHN0b3AtY29sb3I9IiNiZTQ3N2YiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6LTEuMjExNjdzIi8+CjxzdG9wIG9mZnNldD0iMC41MDAwMCIgc3RvcC1jb2xvcj0iI2JlNDc3ZiIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTotMS4xNDAwMHMiLz4KPHN0b3Agb2Zmc2V0PSIwLjU0MTY3IiBzdG9wLWNvbG9yPSIjYmU0NzdmIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5Oi0xLjA2ODMzcyIvPgo8c3RvcCBvZmZzZXQ9IjAuNTgzMzMiIHN0b3AtY29sb3I9IiM4NDNjOTEiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6LTAuOTk2NjdzIi8+CjxzdG9wIG9mZnNldD0iMC42MjUwMCIgc3RvcC1jb2xvcj0iIzg0M2M5MSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTotMC45MjUwMHMiLz4KPHN0b3Agb2Zmc2V0PSIwLjY2NjY3IiBzdG9wLWNvbG9yPSIjODQzYzkxIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5Oi0wLjg1MzMzcyIvPgo8c3RvcCBvZmZzZXQ9IjAuNzA4MzMiIHN0b3AtY29sb3I9IiM1NTJjOTUiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6LTAuNzgxNjdzIi8+CjxzdG9wIG9mZnNldD0iMC43NTAwMCIgc3RvcC1jb2xvcj0iIzU1MmM5NSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTotMC43MTAwMHMiLz4KPHN0b3Agb2Zmc2V0PSIwLjc5MTY3IiBzdG9wLWNvbG9yPSIjNTUyYzk1IiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5Oi0wLjYzODMzcyIvPgo8c3RvcCBvZmZzZXQ9IjAuODMzMzMiIHN0b3AtY29sb3I9IiM4YzQ0OGYiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6LTAuNTY2NjdzIi8+CjxzdG9wIG9mZnNldD0iMC44NzUwMCIgc3RvcC1jb2xvcj0iIzhjNDQ4ZiIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTotMC40OTUwMHMiLz4KPHN0b3Agb2Zmc2V0PSIwLjkxNjY3IiBzdG9wLWNvbG9yPSIjOGM0NDhmIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5Oi0wLjQyMzMzcyIvPgo8c3RvcCBvZmZzZXQ9IjAuOTU4MzMiIHN0b3AtY29sb3I9IiNkZTU5OGUiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6LTAuMzUxNjdzIi8+CjxzdG9wIG9mZnNldD0iMS4wMDAwMCIgc3RvcC1jb2xvcj0iI2RlNTk4ZSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTotMC4yODAwMHMiLz4KPC9yYWRpYWxHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0idXJsKCNmbG93KSIgbWFzaz0idXJsKCNzdGFycykiLz4KPC9zdmc+Cg==') center/contain no-repeat;
+  }
   .topic-trigger { display:block; width:100%; padding:8px 0; margin:-8px 0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
   .pairing-example .first-use-copy { align-self:center; }
   .voc-hypothesis {
@@ -755,7 +806,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   .pairing-controls button:disabled { cursor:wait; opacity:.55; }
   #device-current-copy-2 .pairing-controls { align-self:center; margin-top:0; }
-  #device-current-copy-2 .pairing-progress { gap:4px; }
+  #device-current-copy-2 .pairing-progress {
+    grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; max-height: min(62svh,560px);
+    overflow-y:auto; padding:2px 5px 4px 2px; scrollbar-width:thin; scrollbar-color:#d9c4ca transparent;
+  }
+  #device-current-copy-2 .recommendation { display:grid; grid-template-columns:minmax(0,1fr) 56px; gap:5px; align-items:center; }
+  #device-current-copy-2 .recommendation span { color:var(--muted); font:600 12px var(--sans); }
+  #device-current-copy-2 .recommendation .pairing-command { font-size:12px; }
+  #device-current-copy-2 .recommendation:has(+ .button) { margin-bottom:5px; }
+  #device-current-copy-2 .pairing-progress :is(.wide,.heading,.note) { grid-column:1/-1; }
+  #device-current-copy-2 .pairing-progress :is(.heading,.note) { color:var(--muted); font-size:12px; margin:7px 2px 1px; }
+  #device-current-copy-2 .pairing-progress .heading { font-weight:600; }
+  #device-current-copy-2 .pairing-progress .note { font-size:11px; }
+  #device-current-copy-2 .pairing-command[aria-pressed="true"] { background:#800b2b; color:white; }
   #device-current-copy-2 .pairing-command { min-height:32px; padding-block:6px; }
   #device-current-copy-2 .pairing-progress li.group-start { margin-top:6px; }
   #device-current-copy-2 .pairing-controls h4 { margin-top:10px; }
@@ -892,6 +955,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <details class="first-use-chart-details" id="single-mode">
             <summary><strong class="first-use-number">73.57%</strong> 用户从始至终全程只使用 <strong class="first-use-number">1</strong> 种模式</summary>
             <div class="mode-bars"></div>
+          </details>
+        </li>
+        <li>
+          <details class="first-use-chart-details">
+            <summary>用户<strong class="first-use-number">每个月</strong>会调节一次档位，整体呈上升趋势</summary>
+            <div class="level-stages"></div>
           </details>
         </li>
       </ul>
@@ -1605,17 +1674,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     if (balance) {
       const list = card.querySelector('[data-cozie-entries="activation"]');
+      card.querySelector('.is-reset').remove();
       list.setAttribute('aria-label','供需平衡触发器');
       card.querySelector('[data-cozie-entries="pumping"]').remove();
-      setShortcuts(list, [
-        ['insight','固定入口-首页 - AI Insight'], ['cards','固定入口-首页 - 卡片系统'],
-        ['reminder','逻辑入口-首页小工具提醒',true], ['tools','逻辑入口-小工具页'], ['settlement','逻辑入口-吸乳结算页'],
-        ['week','Milestone 区-首周',true], ['month','Milestone 区-1个月'],
-        ['few','喂养任务区-数据不足',true], ['entry','喂养任务区-录入异常'],
-        ['unusual','喂养任务区-数据异常'], ['daily','喂养任务区-日报生成'],
-        ['milk-empty','妈妈泌乳区-数据不足',true], ['milk','妈妈泌乳区-正常洞察'],
-        ['growth-empty','宝宝成长区-数据不足',true], ['growth','宝宝成长区-正常洞察']
-      ]);
+      list.replaceChildren();
+      card.querySelector('iframe').dataset.src = './供需平衡服务包_首页_0.34.html';
+      card.querySelector('iframe').title = '供需平衡服务包 0.34';
     }
     if (repeatUse) {
       card.querySelector('[data-cozie-mode="activation"]').textContent = '吸奶器快控';
@@ -1669,7 +1733,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const trigger = document.createElement('button');
         trigger.type = 'button';
         trigger.className = 'topic-trigger';
-        trigger.textContent = title.textContent;
+        if (mode === 'pumping') {
+          const label = document.createElement('span');
+          label.className = 'topic-label';
+          label.textContent = title.textContent;
+          trigger.append(label);
+        } else trigger.textContent = title.textContent;
         const bodyId = (repeatUse ? 'repeat-topic-' : 'first-topic-') + mode;
         group.querySelector('.topic-body').id = bodyId;
         trigger.setAttribute('aria-controls', bodyId);
@@ -1697,13 +1766,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const qrCard = card.querySelector('.first-use-qr-card');
     const scanEntry = card.querySelector('[data-cozie-action="welcome"]');
     const resetEntry = card.querySelector('.is-reset');
-    const resetHint = resetEntry.querySelector('small');
+    const resetHint = resetEntry?.querySelector('small');
     const origin = location.protocol === 'file:' ? 'null' : location.origin;
     const targetOrigin = origin === 'null' ? '*' : origin;
     const frameURL = new URL(frame.dataset.src, location.href);
     if (copyNumber === 0) frameURL.searchParams.set('flow', 'first-use');
     if (repeatUse) frameURL.searchParams.set('flow', 'repeat');
-    if (copyNumber) frameURL.hash = 'device';
+    if (repeatUse) frameURL.hash = 'device';
     if (balance) frameURL.searchParams.set('flow','balance');
     let instance = 0;
     let requestId = 0;
@@ -1712,15 +1781,44 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     let timeout;
 
     const send = data => frame.contentWindow.postMessage(data, targetOrigin);
+    const balanceButtons = new Map();
+    function mountBalanceControls(items) {
+      const list = entryLists[0];
+      list.replaceChildren();
+      balanceButtons.clear();
+      items.forEach(({kind,label,aria,group}, index) => {
+        if (kind === 'reset') return;
+        const paired = group === 'recs' && list.lastElementChild?.classList.contains('recommendation') && list.lastElementChild.childElementCount === 1;
+        const li = paired ? list.lastElementChild : document.createElement('li');
+        if (group === 'recs') li.className = 'wide recommendation';
+        else li.className = kind;
+        if (kind === 'button') {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'pairing-command';
+          button.textContent = label;
+          if (aria) button.setAttribute('aria-label',aria);
+          if (group === 'jumpBar' || label.length > 11 || label === '还原') li.classList.add('wide');
+          button.onclick = () => send({type:'balance-click',instance:String(instance),index});
+          balanceButtons.set(index,button);
+          li.append(button);
+        } else {
+          const caption = document.createElement('span');
+          caption.textContent = label;
+          li.append(caption);
+        }
+        if (!paired) list.append(li);
+      });
+    }
     function showStatus(text) {
       status.textContent = text;
       status.hidden = !text;
     }
     function showAction(action, mode) {
       // 离开时恢复默认项，保留直接点击其他二级标签进入的选择。
-      if (copyNumber === 0 && activeMode !== mode) {
-        if (activeMode === 'equipment') selectFirstUseTab(card.querySelector('#first-use-assistant-tab'));
-        if (activeMode === 'pumping') selectFirstUseTab(card.querySelector('#first-use-modes-tab'));
+      if (activeMode !== mode) {
+        const first = topics.find(topic => topic.dataset.topic === activeMode)?.querySelector('[role="tab"]');
+        if (first) selectFirstUseTab(first, false);
       }
       activeMode = mode;
       for (const topic of topics) {
@@ -1729,8 +1827,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         topic.querySelector('.topic-trigger').setAttribute('aria-expanded', String(!inactive));
         topic.querySelector('.topic-body').inert = inactive;
       }
-      if (balance) resetHint.textContent = '回到首页';
-      else if (!repeatUse) resetHint.textContent = mode === 'activation' ? '回到Sign in页' : '回到Device页';
+      if (!balance && !repeatUse) resetHint.textContent = mode === 'activation' ? '回到Sign in页' : '回到Device页';
       for (const button of modeButtons) {
         const selected = button.dataset.cozieMode === mode;
         button.setAttribute('aria-pressed', String(selected));
@@ -1767,7 +1864,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       clearTimeout(timeout);
       timeout = setTimeout(() => {
         loader.hidden = true;
-        showStatus('演示加载超时，可点「重置演示」重试。');
+        showStatus(balance ? '演示加载超时，请刷新页面重试。' : '演示加载超时，可点「重置演示」重试。');
       }, balance ? 65000 : 18000);
       frame.src = url.href;
     }
@@ -1781,9 +1878,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (event.source !== frame.contentWindow || event.origin !== origin) return;
       const message = event.data;
       if (message?.instance !== String(instance)) return;
-      if (message.type === 'cozie-report-progress' && Number.isFinite(message.value)) {
+      if (balance && message.type === 'balance-state') {
+        balanceButtons.forEach((button,i) => {
+          if (message.pressed[i] === null) button.removeAttribute('aria-pressed');
+          else button.setAttribute('aria-pressed',message.pressed[i]);
+        });
+      } else if (message.type === 'cozie-report-progress' && Number.isFinite(message.value)) {
         loader.value = Math.max(loader.value, Math.min(message.value, 99));
       } else if (message.type === 'cozie-report-ready') {
+        if (balance) mountBalanceControls(message.items);
         clearTimeout(timeout);
         loader.value = 100;
         loader.hidden = true;
@@ -1808,7 +1911,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     for (const button of actions) {
       const action = button.dataset.cozieAction;
       button.addEventListener('click', () => {
-        if (balance && button === resetEntry) return reset();
+        if (button === resetEntry) {
+          for (const group of card.querySelectorAll('.first-use-tabs')) {
+            selectFirstUseTab(group.querySelector('[role="tab"]'), false);
+          }
+        }
         if (repeatUse && button === resetEntry) return reset('device', activeMode);
         if (button === resetEntry) {
           qrCard.hidden = true;
@@ -1888,17 +1995,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function draw(root,full){
       const w=full?166:88, gap=full?52:19, step=w+gap, width=step*5+w+2;
       const x=i=>1+i*step;
-      const label=(cx,y,text,size=full?16:14,bold=false)=>`<text x="${cx}" y="${y}" dy=".35em" font-size="${size}" font-weight="${bold?700:500}">${text}</text>`;
+      const label=(cx,y,text,size=full?16:14,weight=500)=>`<text x="${cx}" y="${y}" dy=".35em" font-size="${size}" font-weight="${weight}">${text}</text>`;
       const box=(i,y,h,fill='var(--surface)',stroke='var(--line)')=>`<rect x="${x(i)}" y="${y}" rx="7" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}"/>`;
-      const lines=(i,y,items,space=full?25:21,size)=>items.map((s,j)=>{
-        if(!full || ![0,1,5].includes(i)) return label(x(i)+w/2,y+j*space,s,size);
+      const lines=(i,y,items,space=full?25:21,size,weight)=>items.map((s,j)=>{
+        if(!full || ![0,1,5].includes(i)) return label(x(i)+w/2,y+j*space,s,size,weight);
         const left=x(i)+(items[0].length===4?44:8),cy=y+j*space;
-        return `<circle cx="${left}" cy="${cy}" r="2.4"/><g text-anchor="start">${label(left+10,cy,s,size)}</g>`;
+        return `<circle cx="${left}" cy="${cy}" r="2.4"/><g text-anchor="start">${label(left+10,cy,s,size,weight)}</g>`;
       }).join('');
       const bodies=[
-        box(0,51,110)+label(x(0)+w/2,70,'调节行为',full?18:15,true)+lines(0,95,['模式顺序','模式档位','模式时长'])+
-        box(0,179,108)+label(x(0)+w/2,196,'效果评价',full?18:15,true)+
-        (full?lines(0,226,['满意度：权重 70%','当次奶量：权重 30%'],26,15):lines(0,216,['满意度','权重 70%','当次奶量','权重 30%'],17,13)),
+        box(0,51,110)+label(x(0)+w/2,70,'调节行为',full?19:16,800)+lines(0,95,['模式顺序','模式档位','模式时长'],full?24:21,full?14:12,400)+
+        box(0,179,108)+label(x(0)+w/2,196,'效果评价',full?19:16,800)+
+        (full?lines(0,226,['满意度：权重 70%','当次奶量：权重 30%'],26,14,400):lines(0,217,['满意度','权重 70%','当次奶量','权重 30%'],17,12,400)),
         box(1,51,110)+lines(1,full?81:85,['试用乱按','断网续传','异常数据'])+
         box(1,179,108)+(full?lines(1,208,['≥80 分：优先学习','60-80分：辅助验证','＜60分：不学习'],25,15):lines(1,192,['≥80 分','优先学习','60-80分','辅助验证','＜60分','不学习'],16.5,13)),
         box(2,51,236)+(full?lines(2,169,['相似度≥80%归组']):lines(2,148,['相似度','≥80%','归组'])),
@@ -1916,7 +2023,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       root.innerHTML=`<svg viewBox="0 0 ${width} ${full?350:368}" text-anchor="middle" fill="var(--ink)" role="group" aria-label="智慧韵律学习流程">
         ${arrow(0,106)+arrow(0,233)+arrow(1,0)+[2,3,4].map(i=>arrow(i,169)).join('')}
         ${names.map((name,i)=>`<g role="button" tabindex="0" data-step="${i}" style="--delay:${i*45}ms">
-          ${box(i,1,40,'#f9ecef','none')}${label(x(i)+w/2,21,name,full?19:15,true)}${bodies[i]}</g>`).join('')}
+          ${box(i,1,40,'#f9ecef','none')}${label(x(i)+w/2,21,name,full?19:15,700)}${bodies[i]}</g>`).join('')}
         <rect x="1" y="303" rx="7" width="${width-2}" height="${full?45:63}" fill="none" stroke="var(--line)" stroke-width="2"/>
         ${full?'<g text-anchor="start">'+label(22,325,footer[0],16)+'</g>':footer.map((s,j)=>label(width/2,323+j*23,s,15)).join('')}</svg>`;
       const nodes=[...root.querySelectorAll('[data-step]')];
@@ -2013,6 +2120,40 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     };
   }
 
+  function mountLevelStages(host, full=false) {
+    const values = [
+      ['第一次','第1次',4,1109],['第三次','第3次',4,859],
+      ['第一周','第1周',4,1109],['第二周','第2周',4,603],
+      ['第一个月','第1月',4,1109],['第二个月','第2月',4.33,464],
+      ['第三个月','第3月',4.70,264],['第六个月','第6月',4.60,43]
+    ];
+    const title='最终档位的阶段变化';
+    host.innerHTML=`${full?'<h3>'+title+'</h3>':''}
+      <header>各阶段最终档位中位数${full?'':'<button type="button" class="sim-zoom" aria-label="放大最终档位的阶段变化图">⤢</button>'}</header>
+      <div class="level-plot" role="group" aria-label="各阶段最终档位中位数和样本量">
+        <b style="grid-column:span 2">单次</b><b style="grid-column:span 2">周</b><b style="grid-column:span 4">月</b>
+        <div class="level-grid" aria-hidden="true">${[5.5,4.4,3.3,2.2,1.1,0].map((v,i)=>`<span style="top:${20*i}%"><i>${v.toFixed(1)}</i></span>`).join('')}</div>
+        ${values.map(([label,short,v,n],i)=>`<button type="button" aria-pressed="false" aria-label="${label}，中位数 ${v.toFixed(2)}，样本量 ${n}"
+          style="--tone:${i<2?'#902948':i<4?'#c66888':'#e4adbd'};--delay:${i*35}ms">
+          <span><i style="height:${100*v/5.5}%"><b>${v.toFixed(2)}</b></i></span><span class="stage-short">${short}</span><span class="stage-long">${label}</span><small><span>n=</span>${n}</small></button>`).join('')}
+      </div>
+      ${full?'<footer>第一次、第三次的最终档位中位数均为 4.00，第二个月为 4.33，第三个月为 4.70。“较前期变化”采用配对统计，不能直接用各阶段中位数相减得出。</footer>':''}`;
+    const bars=host.querySelectorAll('.level-plot button');
+    bars.forEach(bar=>bar.onclick=()=>{
+      const pin=bar.getAttribute('aria-pressed')!=='true';
+      bars.forEach(other=>other.setAttribute('aria-pressed',String(pin && other===bar)));
+    });
+    if(!full) host.querySelector('.sim-zoom').onclick=()=>{
+      const large=document.createElement('div');
+      large.className='level-stages full';
+      mountLevelStages(large,true);
+      chartPreviewContent.replaceChildren(large);
+      chartPreview.setAttribute('aria-label',title);
+      chartPreview.showModal();
+      chartPreview.scrollTo(0,0);
+    };
+  }
+
   function mountModeBars(host, full=false) {
     const total=30937;
     const modes=[['刺激','Stimulation',5029,'#be8092'],['吸乳','Expression',11632,'#a73859'],['混合','Mix',6100,'#cc97a6']];
@@ -2094,14 +2235,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const modeBars = modes?.querySelector('.mode-bars');
     if (similarity) mountSimilarity(similarity);
     if (modeBars) mountModeBars(modeBars);
+    const stages = modes?.querySelector(".level-stages");
+    if (stages) mountLevelStages(stages);
     const tabs = Array.from(card.querySelectorAll('.first-use-tabs [role="tab"]'));
     const feedback = card.querySelector('.first-use-feedback');
 
     let resizeMotion, enterMotion;
-    function selectTab(activeTab) {
+    function selectTab(activeTab, animate = true) {
       const topic = activeTab.closest('.use-topic');
       const group = activeTab.parentElement;
-      const push = !topic?.classList.contains('topic-muted') &&
+      const push = animate && !topic?.classList.contains('topic-muted') &&
         activeTab.getAttribute('aria-selected') !== 'true' &&
         !matchMedia('(prefers-reduced-motion: reduce)').matches;
       const content = topic?.querySelector('.topic-content');
@@ -2159,32 +2302,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         nextTab.focus();
       });
     }
-    if (!modes) {
-      const linkedTab = tabs.find(tab => location.hash === '#' + tab.getAttribute('aria-controls'));
-      if (linkedTab) selectTab(linkedTab);
-      return selectTab;
+    // 旧链接的片段不覆盖各组的默认选项。
+    for (const group of card.querySelectorAll('.first-use-tabs')) {
+      selectTab(group.querySelector('[role="tab"]'), false);
     }
-    // 合并两个页签组后，清除原组各自保留的选中状态。
-    const defaultBalanceTab = card.querySelector('.balance-tabs [role="tab"]');
-    if (defaultBalanceTab) selectTab(tabs.find(tab => location.hash === '#' + tab.getAttribute('aria-controls')) || defaultBalanceTab);
-    const singlePanel = modes.querySelector('[id^="single-mode"]');
-    if (singlePanel && location.hash === '#' + singlePanel.id) {
-      selectTab(tabs.find(tab => tab.getAttribute('aria-controls') === modes.id));
-      singlePanel.open = true;
-    } else if (location.hash === '#' + modes.id) {
-      selectTab(tabs.find(tab => tab.getAttribute('aria-controls') === modes.id));
-      modes.querySelector('details')?.setAttribute('open', '');
-      modes.style.scrollMarginTop = '180px';
-    }
-    const conversion=tabs.find(tab=>tab.id.startsWith('balance-conversion-tab'));
-    if(conversion && location.hash==='#'+conversion.getAttribute('aria-controls')){
-      selectTab(conversion);
-      requestAnimationFrame(()=>document.getElementById(conversion.getAttribute('aria-controls')).scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
-    }
-    if (location.hash === '#' + feedback.id) {
-      selectTab(tabs.find(tab => tab.getAttribute('aria-controls') === feedback.id));
-      requestAnimationFrame(() => document.getElementById(feedback.getAttribute('aria-labelledby')).scrollIntoView({block: 'center', behavior: 'instant'}));
-    }
+    if (location.hash === '#single-mode') modes?.querySelector('#single-mode')?.setAttribute('open', '');
     return selectTab;
   }
 
