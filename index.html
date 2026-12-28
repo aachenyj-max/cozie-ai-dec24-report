@@ -1012,7 +1012,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="device-phone-stage">
       <div class="cozie-viewport">
         <progress class="cozie-loader" max="100" value="0" aria-label="设备演示加载进度"></progress>
-        <iframe data-src="./Cozie供需平衡Demo.html?cozie=report-demo&amp;v=273b5f0d443f#v1/nudge" width="620" height="936" title="Cozie AI 设备交互演示"></iframe>
+        <iframe data-src="./Cozie供需平衡Demo.html?cozie=report-demo&amp;v=b0200ffd55e2#v1/nudge" width="620" height="936" title="Cozie AI 设备交互演示"></iframe>
       </div>
       <p class="cozie-status" role="status" hidden></p>
     </div>
@@ -1995,19 +1995,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function draw(root,full){
       const w=full?166:88, gap=full?52:19, step=w+gap, width=step*5+w+2;
       const x=i=>1+i*step;
-      const label=(cx,y,text,size=full?16:14,weight=500)=>`<text x="${cx}" y="${y}" dy=".35em" font-size="${size}" font-weight="${weight}">${text}</text>`;
+      const label=(cx,y,text,size=full?14:12,weight=400)=>`<text x="${cx}" y="${y}" dy=".35em" font-size="${size}" font-weight="${weight}">${text}</text>`;
       const box=(i,y,h,fill='var(--surface)',stroke='var(--line)')=>`<rect x="${x(i)}" y="${y}" rx="7" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}"/>`;
       const lines=(i,y,items,space=full?25:21,size,weight)=>items.map((s,j)=>{
+        if(!full && (i===0 || i===1)){
+          const paired=items.length===4 || items.length===6;
+          const cy=paired ? y+Math.floor(j/2)*35+(j%2)*14 : y+j*space;
+          const dot=paired && j%2 ? '' : `<circle cx="${x(i)+14}" cy="${cy}" r="2.1"/>`;
+          return `${dot}<g text-anchor="start">${label(x(i)+22,cy,s,size,weight)}</g>`;
+        }
         if(!full || ![0,1,5].includes(i)) return label(x(i)+w/2,y+j*space,s,size,weight);
         const left=x(i)+(items[0].length===4?44:8),cy=y+j*space;
         return `<circle cx="${left}" cy="${cy}" r="2.4"/><g text-anchor="start">${label(left+10,cy,s,size,weight)}</g>`;
       }).join('');
       const bodies=[
-        box(0,51,110)+label(x(0)+w/2,70,'调节行为',full?19:16,800)+lines(0,95,['模式顺序','模式档位','模式时长'],full?24:21,full?14:12,400)+
+        box(0,51,110)+label(x(0)+w/2,70,'调节行为',full?19:16,800)+lines(0,95,['模式顺序','模式档位','模式时长'],full?24:21)+
         box(0,179,108)+label(x(0)+w/2,196,'效果评价',full?19:16,800)+
-        (full?lines(0,226,['满意度：权重 70%','当次奶量：权重 30%'],26,14,400):lines(0,217,['满意度','权重 70%','当次奶量','权重 30%'],17,12,400)),
+        (full?lines(0,226,['满意度：权重 70%','当次奶量：权重 30%'],26):lines(0,217,['满意度','权重 70%','当次奶量','权重 30%'],17)),
         box(1,51,110)+lines(1,full?81:85,['试用乱按','断网续传','异常数据'])+
-        box(1,179,108)+(full?lines(1,208,['≥80 分：优先学习','60-80分：辅助验证','＜60分：不学习'],25,15):lines(1,192,['≥80 分','优先学习','60-80分','辅助验证','＜60分','不学习'],16.5,13)),
+        box(1,179,108)+(full?lines(1,208,['≥80 分：优先学习','60-80分：辅助验证','＜60分：不学习'],25):lines(1,192,['≥80 分','优先学习','60-80分','辅助验证','＜60分','不学习'],16.5)),
         box(2,51,236)+(full?lines(2,169,['相似度≥80%归组']):lines(2,148,['相似度','≥80%','归组'])),
         box(3,51,236,'#f9ecef','none')+(full?lines(3,156,['有效记录≥5次','记录分布≥3天']):lines(3,136,['有效记录','≥5次','记录分布','≥3天'],22)),
         box(4,51,236,'#954252','#8f223a')+'<g fill="white">'+lines(4,157,['解锁个性化','确认后保存'])+'</g>',
@@ -2025,7 +2031,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         ${names.map((name,i)=>`<g role="button" tabindex="0" data-step="${i}" style="--delay:${i*45}ms">
           ${box(i,1,40,'#f9ecef','none')}${label(x(i)+w/2,21,name,full?19:15,700)}${bodies[i]}</g>`).join('')}
         <rect x="1" y="303" rx="7" width="${width-2}" height="${full?45:63}" fill="none" stroke="var(--line)" stroke-width="2"/>
-        ${full?'<g text-anchor="start">'+label(22,325,footer[0],16)+'</g>':footer.map((s,j)=>label(width/2,323+j*23,s,15)).join('')}</svg>`;
+        ${full?'<g text-anchor="start">'+label(22,325,footer[0])+'</g>':footer.map((s,j)=>label(width/2,323+j*23,s)).join('')}</svg>`;
       const nodes=[...root.querySelectorAll('[data-step]')];
       function paint(index){
         nodes.forEach((node,i)=>{
