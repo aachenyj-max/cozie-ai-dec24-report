@@ -12,15 +12,15 @@
 <style>
   html.cozie-report-preview, html.cozie-report-preview :is(body, air2-document, air2-body) { background: transparent !important; }
   html.cozie-report-preview #air1-widget-view { background: transparent; }
-  html.report-first-use .widget-launch { display: none !important; }
+  html.report-first-use .widget-launch,
+  html.cozie-report-preview #air1-widget-view .widget-back { display: none !important; }
   @media (min-width: 601px) {
     html.cozie-report-preview #cozie-v1 { border-radius: 16% / 7.4%; overflow: hidden; }
-    html.cozie-report-preview :is(.widget-launch, .widget-back) {
+    html.cozie-report-preview .widget-launch {
       right: calc((100vw - var(--preview-width)) / 2 + 16px);
       padding: 6px 11px;
     }
     html.cozie-report-preview .widget-launch { bottom: calc(50% - var(--preview-width) * 437 / 402 + 72px); }
-    html.cozie-report-preview .widget-back { bottom: calc(50% - var(--preview-width) * 437 / 402 + 12px); }
   }
 </style>
 <script>
